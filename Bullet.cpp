@@ -1,9 +1,8 @@
 #include "Bullet.h"
 
 Bullet::Bullet(Entity *owner, sf::Vector2f direction, float speed, sf::Color color = sf::Color::White)
-	: speed(speed), damage(1), bounceCount(4), color(color), owner(owner), direction(direction), isAlive(true)
+	: speed(speed), damage(1), bounceCount(4), color(color), owner(owner), direction(direction), position(owner->position), isAlive(true)
 {
-	shape.setOrigin({5.f, 5.f});
 	shape.setFillColor(color);
 	shape.setPosition(position);
 }
