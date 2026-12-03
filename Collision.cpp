@@ -1,0 +1,71 @@
+#include "Collision.h"
+
+sf::Vector2f Collider::GetOrigin() { return _origin; }
+
+CircleCollider::CircleCollider(float r, sf::Vector2f origin)
+{
+	_radius = r;
+	_origin = origin;
+}
+
+float CircleCollider::GetRadius() { return _radius; }
+
+bool CircleCollider::IsColliding(Collider* collider)
+{
+	if (dynamic_cast<CircleCollider*>(collider) != nullptr)
+	{
+		return std::sqrt(std::pow(this->GetOrigin().x - collider->GetOrigin().x, 2) + std::pow(this->GetOrigin().y - collider->GetOrigin().y, 2))
+			<= this->_radius + dynamic_cast<CircleCollider*>(collider)->GetRadius();
+	}
+	else if (dynamic_cast<RectangleCollider*>(collider) != nullptr)
+	{
+		float nearestX = std::max(collider->GetOrigin().x, std::min(this->GetOrigin().x, collider->GetOrigin().x + dynamic_cast<RectangleCollider*>(collider)->GetWidth()));
+		float nearestY = std::max(collider->GetOrigin().y, std::min(this->GetOrigin().y, collider->GetOrigin().y + dynamic_cast<RectangleCollider*>(collider)->GetHeight()));
+
+		float deltaX = this->GetOrigin().x - nearestX;
+		float deltaY = this->GetOrigin().y - nearestY;
+
+		return (deltaX * deltaX + deltaY * deltaY) < this->GetRadius() * this->GetRadius();
+	}
+}
+
+RectangleCollider::RectangleCollider(sf::Vector2f origin, float width, float height)
+{
+	_origin = origin;
+	_width = width;
+	_height = height;
+}
+
+float RectangleCollider::GetWidth() { return _width; }
+float RectangleCollider::GetHeight() { return _height; }
+
+bool RectangleCollider::IsColliding(Collider* collider)
+{
+	if (dynamic_cast<RectangleCollider*>(collider) != nullptr)
+	{
+		float aMinX = this->GetOrigin().x - this->GetWidth() / 2.f;
+		float aMaxX = this->GetOrigin().x + this->GetWidth() / 2.f;
+		float aMinY = this->GetOrigin().y - this->GetHeight() / 2.f;
+		float aMaxY = this->GetOrigin().y + this->GetHeight() / 2.f;
+
+		float bMinX = collider->GetOrigin().x - dynamic_cast<RectangleCollider*>(collider)->GetWidth() / 2.f;
+		float bMaxX = collider->GetOrigin().x + dynamic_cast<RectangleCollider*>(collider)->GetWidth() / 2.f;
+		float bMinY = collider->GetOrigin().y - dynamic_cast<RectangleCollider*>(collider)->GetHeight() / 2.f;
+		float bMaxY = collider->GetOrigin().y + dynamic_cast<RectangleCollider*>(collider)->GetHeight() / 2.f;
+
+		return (aMinX <= bMaxX && aMaxX >= bMinX) &&
+			(aMinY <= bMaxY && aMaxY >= bMaxY);
+	}
+	else if (dynamic_cast<CircleCollider*>(collider) != nullptr)
+	{
+		float nearestX = std::max(this->GetOrigin().x, std::min(collider->GetOrigin().x, this->GetOrigin().x + this->GetWidth()));
+		float nearestY = std::max(this->GetOrigin().y, std::min(collider->GetOrigin().y, this->GetOrigin().y + this->GetHeight()));
+
+		float deltaX = collider->GetOrigin().x - nearestX;
+		float deltaY = collider->GetOrigin().y - nearestY;
+
+		return (deltaX * deltaX + deltaY * deltaY) < dynamic_cast<CircleCollider*>(collider)->GetRadius() * dynamic_cast<CircleCollider*>(collider)->GetRadius();
+	}
+}
+
+
