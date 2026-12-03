@@ -3,5 +3,7 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="BulletHell.vcxproj" />
+  <Project Path="BulletHell.vcxproj" Id="8e6ed90b-a5d3-445a-bee1-5ffc1e8b98ee">
+    <Platform Solution="Debug|x64" Project="Win32" />
+  </Project>
 </Solution>
