@@ -5,7 +5,9 @@ class Collider
 {
 public:
 	sf::Vector2f GetOrigin();
+	void SetOrigin(sf::Vector2f origin);
 	virtual bool IsColliding(Collider* collision) = 0;
+	Collider(sf::Vector2f origin);
 protected:
 	sf::Vector2f _origin;
 };

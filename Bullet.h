@@ -1,27 +1,32 @@
 #pragma once
 #include <SFML/Graphics.hpp>
-class Entity
-{
-public:
-	sf::Vector2f position;
-	sf::Vector2f direction = {1.0f, 1.0f};
 
-	// TEMP
-	sf::CircleShape shape{20.f};
+class Entity;
 
-	Entity(sf::Vector2f pos)
-	{
-		position = pos;
-		// Center the origin so the position matches the middle of the shape
-		shape.setOrigin({20.f, 20.f});
-		shape.setPosition(pos);
-		shape.setFillColor(sf::Color::Cyan);
-	}
 
-	sf::Vector2f getPosition() const { return shape.getPosition(); }
-};
 
-class Bullet
+//class Entity
+//{
+//public:
+//	sf::Vector2f position;
+//	sf::Vector2f direction = {1.0f, 1.0f};
+//
+//	// TEMP
+//	sf::CircleShape shape{20.f};
+//
+//	Entity(sf::Vector2f pos)
+//	{
+//		position = pos;
+//		// Center the origin so the position matches the middle of the shape
+//		shape.setOrigin({20.f, 20.f});
+//		shape.setPosition(pos);
+//		shape.setFillColor(sf::Color::Cyan);
+//	}
+//
+//	sf::Vector2f getPosition() const { return shape.getPosition(); }
+//};
+
+class Bullet : public ICollidable
 {
 public:
 	Bullet(Entity *owner, sf::Vector2f direction, float speed, sf::Color color);
