@@ -1,28 +1,38 @@
 #include "Entity.h"
 
-Entity::Entity(sf::Vector2f pos) : _collider(20.f, pos)
+Entity::Entity(sf::Vector2f startPosition, sf::Vector2f startDirection, float size, sf::Color color,
+	BulletType toShoot, float firerate, float cooldown, int bulletsPerBurst, float turnSpeed) :
+	_collider(size, startPosition),
+	_rotator(turnSpeed, startDirection),
+	_shoot(toShoot, firerate, cooldown, bulletsPerBurst, this)
 {
-    _position = pos;
-    shape.setOrigin(shape.getGeometricCenter());
-    shape.setPosition(pos);
-    shape.setFillColor(sf::Color::Cyan);
+	_shape.setRadius(size);
+	_shape.setFillColor(color);
+	_shape.setOrigin(sf::Vector2f{ size, size });
+	_shape.setPosition(startPosition);
 }
 
-Collider *Entity::GetCollider()
+Collider* Entity::GetCollider() { return &_collider; }
+
+sf::Vector2f Entity::GetDirection() const { return _rotator.GetFacingDirection(); }
+
+sf::Vector2f Entity::GetPosition() const { return _shape.getPosition(); }
+
+float Entity::GetSize() const { return _shape.getRadius(); }
+
+void Entity::SetPosition(sf::Vector2f pos)
 {
-    return &_collider;
+	_shape.setPosition(pos);
+	_collider.SetOrigin(pos);
 }
 
-void Entity::Kill()
-{
-}
+void Entity::Kill() { _isAlive = false; }
 
-sf::Vector2f Entity::GetPosition()
-{
-    return _position;
-}
+bool Entity::IsAlive() { return _isAlive; }
 
-sf::Vector2f Entity::GetFacingDir()
+void Entity::Draw(sf::RenderWindow& window) { window.draw(_shape); }
+
+void Entity::FaceTowards(sf::Vector2f target, float dt)
 {
-    return {1.f, 0.f};
+	_rotator.LookAt(GetPosition(), target, dt);
 }

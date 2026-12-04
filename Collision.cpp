@@ -2,11 +2,12 @@
 
 sf::Vector2f Collider::GetOrigin() { return _origin; }
 
-CircleCollider::CircleCollider(float r, sf::Vector2f origin)
+void Collider::SetOrigin(sf::Vector2f origin)
 {
-	_radius = r;
 	_origin = origin;
 }
+
+CircleCollider::CircleCollider(float r, sf::Vector2f origin) : _radius(r), Collider(origin){}
 
 float CircleCollider::GetRadius() { return _radius; }
 
@@ -29,12 +30,7 @@ bool CircleCollider::IsColliding(Collider* collider)
 	}
 }
 
-RectangleCollider::RectangleCollider(sf::Vector2f origin, float width, float height)
-{
-	_origin = origin;
-	_width = width;
-	_height = height;
-}
+RectangleCollider::RectangleCollider(sf::Vector2f origin, float width, float height) : _width(width), _height(height), Collider(origin){}
 
 float RectangleCollider::GetWidth() { return _width; }
 float RectangleCollider::GetHeight() { return _height; }

@@ -1,10 +1,9 @@
 #pragma once
+#include <memory>
 #include "Collision.h"
-#include <SFML/Graphics.hpp>
-
-class Shoot
-{
-};
+#include "Shoot.h"
+#include "Bullet.h"
+#include "Rotator.h"
 
 class IDamageable
 {
@@ -15,19 +14,29 @@ public:
 class Entity : public ICollidable, public IDamageable
 {
 public:
-	Shoot shoot;
-	Collider *GetCollider() override;
-	void Kill() override;
+	Collider* GetCollider() override;
+	sf::Vector2f GetDirection() const;
+	sf::Vector2f GetPosition() const;
+	float GetSize() const;
+	void SetPosition(sf::Vector2f pos);
 
-	// TEMP
-	sf::CircleShape shape{20.f};
+	virtual void Kill();
+	bool IsAlive();
 
-	Entity(sf::Vector2f pos);
-	sf::Vector2f GetPosition();
-	sf::Vector2f GetFacingDir();
+	virtual void Update(float dt) = 0;
+	virtual void Draw(sf::RenderWindow& window);
 
 protected:
+	Entity(sf::Vector2f startPosition, sf::Vector2f startDirection, float size, sf::Color color,
+		BulletType toShoot, float firerate, float cooldown, int bulletsPerBurst, float turnSpeed = 0.f);
+	virtual ~Entity() = default;
+
+	void FaceTowards(sf::Vector2f target, float dt);
+
+	sf::CircleShape _shape;
 	CircleCollider _collider;
-	sf::Vector2f _position;
-	sf::Vector2f _facingDir;
+	Rotator _rotator;
+	Shoot _shoot;
+	bool _isAlive = true;
 };
+
