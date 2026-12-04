@@ -2,27 +2,47 @@
 //
 #include <SFML/Graphics.hpp>
 #include <iostream>
+#include "Player.h"
 
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode({ 200, 200 }), "SFML works!");
-    sf::CircleShape shape(100.f);
-    shape.setFillColor(sf::Color::Green);
+    sf::RenderWindow window(sf::VideoMode({ 1280, 720 }), "Game");
+
+    sf::Clock clock;
+
+    Player player;
 
     while (window.isOpen())
     {
-        while (const std::optional event = window.pollEvent())
+        float deltaTime = clock.restart().asSeconds();
+
+        while (const auto event = window.pollEvent())
         {
             if (event->is<sf::Event::Closed>())
                 window.close();
         }
 
-        window.clear();
-        window.draw(shape);
-        window.display();
-    }
+        // Execute every frame
 
-    return 0;
+        GameManager(player, deltaTime, window);
+        GameDraw(player, deltaTime, window);
+
+    }
+}
+
+void GameManager(Player player, float deltaTime, sf::RenderWindow& window)
+{
+    player.movePlayer(deltaTime);
+    player.pointAtMouse(window);
+}
+
+void GameDraw(Player player, float deltaTime, sf::RenderWindow& window)
+{
+    window.clear();
+    {
+        player.drawPlayer(player.playerShape, window);
+    }
+    window.display();
 }
 
 // Exécuter le programme : Ctrl+F5 ou menu Déboguer > Exécuter sans débogage
