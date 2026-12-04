@@ -1,13 +1,14 @@
 #pragma once
 #include <SFML/Graphics.hpp>
+#include <iostream>
+#include "Collision.h"
+#include "Entity.h"
 
 class Entity;
 
-
-
-//class Entity
+// class Entity
 //{
-//public:
+// public:
 //	sf::Vector2f position;
 //	sf::Vector2f direction = {1.0f, 1.0f};
 //
@@ -24,26 +25,34 @@ class Entity;
 //	}
 //
 //	sf::Vector2f getPosition() const { return shape.getPosition(); }
-//};
+// };
 
 class Bullet : public ICollidable
 {
 public:
-	Bullet(Entity *owner, sf::Vector2f direction, float speed, sf::Color color);
+	Bullet(sf::Vector2f direction, float scale, float speed, sf::Color color);
 	void update(float dt);
+	void SetOwner(Entity *NewOwner);
 	void draw(sf::RenderWindow &window);
+	void Bounce(sf::Vector2f normal);
+	// sf::Vector2f getPosition() const { return shape.getPosition(); }
 
 protected:
 	Entity *owner;
-	float speed;
+	float speedBase;
+	float speedCurrent;
+	float speedMultiplier;
+	float scale;
 	int damage;
+	int bounceMax;
 	int bounceCount;
 	bool isAlive;
 	sf::Color color = sf::Color::White;
-	sf::Vector2f position;
-	sf::Vector2f direction;
+	sf::Vector2f _position;
+	sf::Vector2f _facingDir;
 
-	sf::CircleShape shape{5.f};
+	CircleCollider _col{scale, _position};
+	sf::CircleShape shape;
 };
 
 // Plus tard vvvv
