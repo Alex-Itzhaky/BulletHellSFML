@@ -4,6 +4,7 @@
 #include "Shoot.h"
 #include "Bullet.h"
 #include "Rotator.h"
+#include "BulletType.h"
 
 class IDamageable
 {

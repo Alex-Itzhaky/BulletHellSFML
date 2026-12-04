@@ -4,6 +4,9 @@
 #include <iostream>
 #include "Player.h"
 
+void HandleGame(Player& player, float deltaTime, sf::RenderWindow& window);
+void GameDraw(Player& player, float deltaTime, sf::RenderWindow& window);
+
 int main()
 {
     sf::RenderWindow window(sf::VideoMode({ 1280, 720 }), "Game");
@@ -24,23 +27,22 @@ int main()
 
         // Execute every frame
 
-        GameManager(player, deltaTime, window);
+        HandleGame(player, deltaTime, window);
         GameDraw(player, deltaTime, window);
-
     }
 }
 
-void GameManager(Player player, float deltaTime, sf::RenderWindow& window)
+void HandleGame(Player& player, float deltaTime, sf::RenderWindow& window)
 {
     player.movePlayer(deltaTime);
     player.pointAtMouse(window);
 }
 
-void GameDraw(Player player, float deltaTime, sf::RenderWindow& window)
+void GameDraw(Player& player, float deltaTime, sf::RenderWindow& window)
 {
     window.clear();
     {
-        player.drawPlayer(player.playerShape, window);
+        player.drawPlayer(player.shape, window);
     }
     window.display();
 }
