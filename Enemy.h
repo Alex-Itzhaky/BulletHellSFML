@@ -9,7 +9,7 @@ enum class EnemyState
 	Shooting,
 };
 
-class Enemy : public Entity
+class Enemy : public Entity, ICollidable
 {
 	
 public:
@@ -20,6 +20,7 @@ public:
 
 	void OnHitBy(Entity* shooter);
 	std::vector<Shield>& GetShields();
+	Collider* GetCollider() override;
 
 private:
 	using Entity::SetPosition; //Empeche l'ennemi d'être bougé en dehors du constructeur, peut être retiré si on veut des ennemis qui bougent dans le futur

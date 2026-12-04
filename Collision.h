@@ -39,6 +39,3 @@ class ICollidable
 public:
 	virtual Collider* GetCollider() = 0;
 };
-
-
-

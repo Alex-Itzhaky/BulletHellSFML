@@ -93,3 +93,5 @@ void Enemy::SpawnShields(const std::vector<ShieldSide>& sides, float size)
 		_shields.push_back(Shield(side, GetPosition(), size, size * ShieldLengthFactor, ShieldThickness, ShieldGap));
 	}
 }
+
+Collider* Enemy::GetCollider() { return &_collider; }
