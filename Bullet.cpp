@@ -1,9 +1,11 @@
 #include "Bullet.h"
+#include "Entity.h"
 
 Bullet::Bullet(sf::Vector2f direction, float scale, float speed, sf::Color color = sf::Color::White)
-	: speedBase(speed), scale(scale), shape(scale), damage(1), bounceMax(4), color(color), _facingDir(direction), _position(owner->GetPosition()), isAlive(true), speedMultiplier(0.5f)
+	: speedBase(speed), scale(scale), shape(scale), damage(1), bounceMax(4), bounceCount(0), color(color),
+	_facingDir(direction), _position(sf::Vector2f(0,0)), isAlive(true), speedMultiplier(0.5f), owner(nullptr), speedCurrent(0)
 {
-	speedBase = speedBase * (1 + (speedMultiplier * bounceMax));
+	speedCurrent = speedBase * (1 + (speedMultiplier * bounceMax));
 	shape.setOrigin(shape.getGeometricCenter());
 	shape.setRadius(scale);
 	shape.setFillColor(color);
@@ -16,6 +18,7 @@ Bullet::~Bullet()
 void Bullet::SetOwner(Entity *NewOwner)
 {
 	owner = NewOwner;
+	_position = owner->GetPosition();
 };
 
 void Bullet::Bounce(sf::Vector2f normal)
@@ -36,6 +39,10 @@ void Bullet::Bounce(sf::Vector2f normal)
 
 void Bullet::update(float dt)
 {
+	float r = shape.getRadius();
+	const float boxWidth = 1280.f;
+	const float boxHeight = 720.f;
+
 	if (bounceCount >= 0)
 	{
 		std::cout << "Collided" << std::endl;
@@ -46,9 +53,9 @@ void Bullet::update(float dt)
 		_position.x = r;
 		Bounce({1.f, 0.f});
 	} // LEFT
-	else if (_position.x + r > boxSize)
+	else if (_position.x + r > boxWidth)
 	{
-		_position.x = boxSize - r;
+		_position.x = boxWidth - r;
 		Bounce({-1.f, 0.f});
 	} // RIGHT
 
@@ -57,9 +64,9 @@ void Bullet::update(float dt)
 		_position.y = r;
 		Bounce({0.f, 1.f});
 	} // UP
-	else if (_position.y + r > boxSize)
+	else if (_position.y + r > boxHeight)
 	{
-		_position.y = boxSize - r;
+		_position.y = boxHeight - r;
 		Bounce({0.f, -1.f});
 	} // DOWN
 

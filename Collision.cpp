@@ -28,6 +28,12 @@ bool CircleCollider::IsColliding(Collider* collider)
 
 		return (deltaX * deltaX + deltaY * deltaY) < this->GetRadius() * this->GetRadius();
 	}
+	return false;
+}
+
+Collider::Collider(sf::Vector2f origin)
+	:_origin(origin)
+{
 }
 
 RectangleCollider::RectangleCollider(sf::Vector2f origin, float width, float height) : _width(width), _height(height), Collider(origin){}
@@ -62,6 +68,7 @@ bool RectangleCollider::IsColliding(Collider* collider)
 
 		return (deltaX * deltaX + deltaY * deltaY) < dynamic_cast<CircleCollider*>(collider)->GetRadius() * dynamic_cast<CircleCollider*>(collider)->GetRadius();
 	}
+	return false;
 }
 
 

@@ -2,7 +2,6 @@
 #include <SFML/Graphics.hpp>
 #include <iostream>
 #include "Collision.h"
-#include "Entity.h"
 
 class Entity;
 
@@ -30,6 +29,7 @@ class Entity;
 class Bullet : public ICollidable
 {
 public:
+	~Bullet();
 	Bullet(sf::Vector2f direction, float scale, float speed, sf::Color color);
 	void update(float dt);
 	void SetOwner(Entity *NewOwner);

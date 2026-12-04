@@ -9,10 +9,12 @@ public:
 
 	Player();
 
-	sf::ConvexShape playerShape;
-	sf::Vector2f playerPosition;
+	sf::ConvexShape shape;
+	sf::Vector2f position;
+	sf::Vector2f velocity;
 
-	float speed = 300.f;
+	float speed = 600.f;
+	float acceleration = 3600.f;
 	float scale = 30.f;
 
 	void movePlayer(float deltaTime);
