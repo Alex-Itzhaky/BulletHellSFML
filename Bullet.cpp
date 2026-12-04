@@ -1,9 +1,10 @@
 #include "Bullet.h"
 
 Bullet::Bullet(Entity *owner, sf::Vector2f direction, float scale, float speed, sf::Color color = sf::Color::White)
-	: speedBase(speed), scale(scale), damage(1), bounceMax(4), color(color), owner(owner), direction(direction), position(owner->position), isAlive(true), speedMultiplier(0.5f)
+	: speedBase(speed), scale(scale), shape(scale), damage(1), bounceMax(4), color(color), owner(owner), direction(direction), position(owner->GetPosition()), isAlive(true), speedMultiplier(0.5f)
 {
 	speedCurrent = speedBase * (1 + (speedMultiplier * bounceCount));
+	shape.setOrigin(shape.getGeometricCenter());
 	shape.setRadius(scale);
 	shape.setFillColor(color);
 	shape.setPosition(position);
@@ -15,10 +16,9 @@ Bullet::~Bullet()
 void Bullet::Bounce(sf::Vector2f normal)
 {
 	direction = reflect(direction, normal);
-	// bounceCount--;
+	// bounceMax--;
 	if (bounceMax > 0)
 	{
-		bounceMax--;
 		bounceCount++;
 		speedCurrent = speedBase * (1 + (speedMultiplier * bounceCount));
 		std::cout << "Current speed : " << speedCurrent << " / current multiplier : " << (1 + (speedMultiplier * bounceCount)) << std::endl;
@@ -33,6 +33,11 @@ void Bullet::update(float dt)
 {
 	float r = shape.getRadius();
 	float boxSize = 800.f; // TEMP VALUE
+
+	if (_col.IsColliding(owner->GetCollider()))
+	{
+		std::cout << "Collided" << std::endl;
+	}
 
 	if (position.x - r < 0.f)
 	{
