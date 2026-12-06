@@ -13,9 +13,10 @@ public:
 		float length, float thickness, float gap);
 
 	Collider* GetCollider() override;
-	void OnBulletHit(Bullet& bullet);
+	void OnCollisionEnter();
 	void Draw(sf::RenderWindow& window);
 	bool IsBroken() const;
+	void DrawDebugCollider(sf::RenderWindow& window);
 
 private:
 	void Break();

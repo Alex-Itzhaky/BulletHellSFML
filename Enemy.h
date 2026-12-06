@@ -1,7 +1,12 @@
 #pragma once
 #include <vector>
-#include "Entity.h"
 #include "Shield.h"
+#include "Shoot.h"
+#include "Rotator.h"
+#include "Collision.h"
+
+class Player;
+class BulletManager;
 
 enum class EnemyState
 {
@@ -9,21 +14,41 @@ enum class EnemyState
 	Shooting,
 };
 
-class Enemy : public Entity, ICollidable
+struct EnemyStats
+{
+	float TurnSpeed = 90.f;
+	float FireRate = 0.15f;
+	float ShotCooldown = 0.f;
+	int   BulletsPerBurst = 3;
+
+	float BulletScale = 6.f;
+	float BulletSpeed = 300.f;
+
+	float ShieldLengthFactor = 3.f;
+	float ShieldThickness = 8.f;
+	float ShieldGap = 10.f;
+};
+
+class Enemy : public ICollidable
 {
 	
 public:
-	Enemy(sf::Vector2f pos, float size, const std::vector<ShieldSide>& shieldSides, const Entity& target);
+	Enemy(BulletManager& manager, const EnemyStats& stats, sf::Vector2f pos, float size, const std::vector<ShieldSide>& shieldSides, Player& target);
+	Enemy(const Enemy&) = delete;
+	Enemy& operator=(const Enemy&) = delete;
 
-	void Update(float dt) override;
-	void Draw(sf::RenderWindow& window) override;
+	void Update(float dt);
+	void Draw(sf::RenderWindow& window);
 
-	void OnHitBy(Entity* shooter);
+	void Die();
 	std::vector<Shield>& GetShields();
 	Collider* GetCollider() override;
 
+	void FaceTowards(sf::Vector2f target, float dt);
+
+	void DrawDebugCollider(sf::RenderWindow& window);
+
 private:
-	using Entity::SetPosition; //Empeche l'ennemi d'être bougé en dehors du constructeur, peut être retiré si on veut des ennemis qui bougent dans le futur
 
 	void SetState(EnemyState state);
 	void UpdateReloading(float dt);
@@ -34,6 +59,14 @@ private:
 
 	EnemyState _state = EnemyState::Reloading;
 	float _reloadTimer = ReloadDuration;
-	const Entity& _target;
+	Player& _target;
 	std::vector<Shield> _shields;
+	sf::Vector2f _position;
+	sf::Vector2f _facingDir;
+
+	Shoot _shoot;
+	Rotator _rotator;
+	RectangleCollider _collider;
+	sf::CircleShape _shape;
+	EnemyStats _stats;
 };

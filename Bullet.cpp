@@ -1,25 +1,24 @@
 #include "Bullet.h"
-#include "Entity.h"
+#include "CollisionManager.h"
 
-Bullet::Bullet(sf::Vector2f direction, float scale, float speed, sf::Color color = sf::Color::White)
+Bullet::Bullet(sf::Vector2f direction, float scale, float speed, sf::Color color, bool isPlayer)
 	: speedBase(speed), scale(scale), shape(scale), damage(1), bounceMax(4), bounceCount(0), color(color),
-	_facingDir(direction), _position(sf::Vector2f(0,0)), isAlive(true), speedMultiplier(0.5f), owner(nullptr), speedCurrent(0)
+	_facingDir(direction), _position(sf::Vector2f(0,0)), isAlive(true), speedMultiplier(0.5f), speedCurrent(0), isFromPlayer(isPlayer)
 {
 	speedCurrent = speedBase * (1 + (speedMultiplier * bounceMax));
 	shape.setOrigin(shape.getGeometricCenter());
 	shape.setRadius(scale);
 	shape.setFillColor(color);
 	shape.setPosition(_position);
+
+	CollisionManager::GetInstance().Register(this);
 }
 Bullet::~Bullet()
 {
+	CollisionManager::GetInstance().Unregister(this);
 }
 
-void Bullet::SetOwner(Entity *NewOwner)
-{
-	owner = NewOwner;
-	_position = owner->GetPosition();
-};
+Collider* Bullet::GetCollider() { return &_col; }
 
 void Bullet::Bounce(sf::Vector2f normal)
 {
@@ -29,13 +28,27 @@ void Bullet::Bounce(sf::Vector2f normal)
 	{
 		bounceCount++;
 		speedCurrent = speedBase * (1 + (speedMultiplier * bounceCount));
-		std::cout << "Current speed : " << speedCurrent << " / current multiplier : " << (1 + (speedMultiplier * bounceCount)) << std::endl;
+		//std::cout << "Current speed : " << speedCurrent << " / current multiplier : " << (1 + (speedMultiplier * bounceCount)) << std::endl;
 	}
 	else
 	{
 		isAlive = false;
 	}
-};
+}
+bool Bullet::IsBulletFromPlayer()
+{
+	return isFromPlayer;
+}
+void Bullet::SetPosition(sf::Vector2f pos)
+{
+	shape.setPosition(pos);
+	_col.SetOrigin(pos);
+}
+bool Bullet::IsAlive() const
+{
+	return isAlive;
+}
+;
 
 void Bullet::update(float dt)
 {
@@ -45,7 +58,7 @@ void Bullet::update(float dt)
 
 	if (bounceCount >= 0)
 	{
-		std::cout << "Collided" << std::endl;
+		//std::cout << "Collided" << std::endl;
 	}
 
 	if (_position.x - r < 0.f)
@@ -73,7 +86,7 @@ void Bullet::update(float dt)
 	if (bounceMax >= 0)
 	{
 		_position += speedBase * _facingDir * dt;
-		shape.setPosition(_position);
+		SetPosition(_position);
 	}
 };
 

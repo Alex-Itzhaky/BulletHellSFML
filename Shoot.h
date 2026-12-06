@@ -2,25 +2,25 @@
 #include "bullet.h"
 #include "BulletType.h"
 
-class Entity; // forward declaration, pas d'include de Entity.h
+class BulletManager; // forward declaration, pas d'include de Entity.h
 
 class Shoot
 {
 public:
-	Shoot(BulletType bulletType, float bulletInterval, float cooldown, int bulletsPerBurst, Entity* owner);
+	Shoot(BulletManager& manager, BulletType bulletType, float bulletInterval, float cooldown, int bulletsPerBurst, bool isPlayer = false);
 
-	void Update(float dt);
+	bool Update(float dt);
 	bool StartBurst();
 	bool IsBursting() const;
+	void ShootBullet(sf::Vector2f pos, sf::Vector2f direction, float scale, float speed, sf::Color color, bool isPlayer);
 
 private:
-	void ShootBullet();
-
+	BulletManager& _bulletManager;
 	BulletType _bulletType;
 	float _bulletInterval;
 	float _cooldown;      
 	int _bulletsPerBurst;
-	Entity* _owner;
+	bool _isFromPlayer;
 
 	int _bulletsLeft = 0;
 	float _intervalTimer = 0.f;

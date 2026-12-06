@@ -12,7 +12,7 @@ public:
 	sf::Vector2f GetFacingDirection() const;
 
 private:
-	float _angle = 0.f;
+	sf::Angle _angle = sf::degrees(0.f);
 	float _turnSpeed;
 };
 

@@ -13,7 +13,7 @@ Rotator::Rotator(float turnSpeed, sf::Vector2f startDirection)
 	: _turnSpeed(turnSpeed)
 {
 	if (startDirection.x != 0.f || startDirection.y != 0.f)
-		_angle = std::atan2(startDirection.y, startDirection.x) * RadToDeg;
+		_angle = sf::degrees(std::atan2(startDirection.y, startDirection.x) * RadToDeg);
 }
 
 void Rotator::LookAt(sf::Vector2f position, sf::Vector2f target, float dt)
@@ -27,28 +27,28 @@ void Rotator::LookAt(sf::Vector2f position, sf::Vector2f target, float dt)
 
 	if (_turnSpeed <= 0.f)
 	{
-		_angle = desired;
+		_angle = sf::degrees(desired);
 		return;
 	}
 
-	float diff = desired - _angle;
+	float diff = desired - _angle.asDegrees();
 	while (diff > 180.f)  diff -= 360.f;
 	while (diff < -180.f) diff += 360.f;
 
 	float maxStep = _turnSpeed * dt;
-	_angle += std::clamp(diff, -maxStep, maxStep);
+	_angle += sf::degrees(std::clamp(diff, -maxStep, maxStep));
 
-	while (_angle > 180.f)  _angle -= 360.f;
-	while (_angle < -180.f) _angle += 360.f;
+	while (_angle > sf::degrees(180.f))  _angle -= sf::degrees(360.f);
+	while (_angle < sf::degrees(-180.f)) _angle += sf::degrees(360.f);
 }
 
 float Rotator::GetAngle()
 {
-	return _angle;
+	return _angle.asDegrees();
 }
 
 sf::Vector2f Rotator::GetFacingDirection() const
 {
-	float rad = _angle * DegToRad;
+	float rad = _angle.asDegrees() * DegToRad;
 	return { std::cos(rad), std::sin(rad) };
 }

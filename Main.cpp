@@ -3,17 +3,24 @@
 #include <SFML/Graphics.hpp>
 #include <iostream>
 #include "Player.h"
+#include "Enemy.h"
+#include "BulletManager.h"
+#include "CollisionManager.h"
 
-void HandleGame(Player& player, float deltaTime, sf::RenderWindow& window);
-void GameDraw(Player& player, float deltaTime, sf::RenderWindow& window);
+void HandleGame(BulletManager& bulletsEnemy, Player& player, Enemy& enemy, float deltaTime, sf::RenderWindow& window);
+void GameDraw(BulletManager& bulletsEnemy, Player& player, Enemy& enemy, float deltaTime, sf::RenderWindow& window);
 
 int main()
 {
     sf::RenderWindow window(sf::VideoMode({ 1280, 720 }), "Game");
-
     sf::Clock clock;
 
+    CollisionManager collisionManager;
+    BulletManager enemyBullets;
     Player player;
+
+    EnemyStats defaultStats;
+    Enemy enemy(enemyBullets, defaultStats, { 200.f, 200.f }, 30.f, { ShieldSide::Top }, player);
 
     while (window.isOpen())
     {
@@ -27,22 +34,28 @@ int main()
 
         // Execute every frame
 
-        HandleGame(player, deltaTime, window);
-        GameDraw(player, deltaTime, window);
+        HandleGame(enemyBullets, player, enemy, deltaTime, window);
+        GameDraw(enemyBullets, player, enemy, deltaTime, window);
     }
 }
 
-void HandleGame(Player& player, float deltaTime, sf::RenderWindow& window)
+void HandleGame(BulletManager& bulletsEnemy, Player& player, Enemy& enemy, float deltaTime, sf::RenderWindow& window)
 {
     player.movePlayer(deltaTime);
     player.pointAtMouse(window);
+    player.KillPlayer();
+    enemy.Update(deltaTime);
+    bulletsEnemy.Update(deltaTime);
 }
 
-void GameDraw(Player& player, float deltaTime, sf::RenderWindow& window)
+void GameDraw(BulletManager& bulletsEnemy, Player& player, Enemy& enemy, float deltaTime, sf::RenderWindow& window)
 {
     window.clear();
     {
         player.drawPlayer(player.shape, window);
+        player.drawDebugCollider(window);
+        enemy.Draw(window);
+        bulletsEnemy.Draw(window);
     }
     window.display();
 }

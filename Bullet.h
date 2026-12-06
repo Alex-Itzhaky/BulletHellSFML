@@ -3,7 +3,7 @@
 #include <iostream>
 #include "Collision.h"
 
-class Entity;
+//class Entity;
 
 // class Entity
 //{
@@ -30,15 +30,19 @@ class Bullet : public ICollidable
 {
 public:
 	~Bullet();
-	Bullet(sf::Vector2f direction, float scale, float speed, sf::Color color);
+	Bullet(sf::Vector2f direction, float scale, float speed, sf::Color color = sf::Color::White, bool isPlayer = false);
 	void update(float dt);
-	void SetOwner(Entity *NewOwner);
+	//void SetOwner(Entity *NewOwner);
 	void draw(sf::RenderWindow &window);
 	void Bounce(sf::Vector2f normal);
+	bool IsBulletFromPlayer();
+	void SetPosition(sf::Vector2f pos);
+	bool IsAlive() const;
+	Collider* GetCollider() override;
 	// sf::Vector2f getPosition() const { return shape.getPosition(); }
 
 protected:
-	Entity *owner;
+	bool isFromPlayer = false;
 	float speedBase;
 	float speedCurrent;
 	float speedMultiplier;
@@ -54,6 +58,9 @@ protected:
 	CircleCollider _col{scale, _position};
 	sf::CircleShape shape;
 };
+
+//Placeholder
+class UltraBullet : public Bullet {};
 
 // Plus tard vvvv
 // class UltraBullet : public Bullet

@@ -1,5 +1,6 @@
 #include "Shield.h"
 #include "bullet.h"
+#include "CollisionManager.h"
 
 namespace
 {
@@ -35,14 +36,35 @@ Shield::Shield(ShieldSide side, sf::Vector2f ownerCenter, float ownerRadius,
 	_shape.setOrigin(size / 2.f);
 	_shape.setPosition(_collider.GetOrigin());
 	_shape.setFillColor(sf::Color(150, 150, 150));
+
 }
 
 Collider* Shield::GetCollider() { return &_collider; }
 
-void Shield::OnBulletHit(Bullet& bullet)
+void Shield::OnCollisionEnter()
 {
 	if (_isBroken)
 		return;
+
+	std::list<Bullet*> collisions = CollisionManager::GetInstance().GetCollisionsOfType<Bullet>(this);
+
+	for (Bullet* b : collisions)
+	{
+		if (dynamic_cast<UltraBullet*>(b))
+		{
+			//Casse
+			_isBroken = true;
+		}
+		else
+		{
+			//Casse le bullet
+			if (b->IsBulletFromPlayer())
+			{
+			b->~Bullet();
+			std::cout << "Plus de shield" << '\n';
+			}
+		}
+	}
 
 	//Placeholder en attendant de voir l'implémentation de bullet ^^
 	//switch (bullet.GetType())
@@ -54,6 +76,8 @@ void Shield::OnBulletHit(Bullet& bullet)
 	//	Break();
 	//	break;
 	//}
+
+	
 }
 
 void Shield::Break()
@@ -72,4 +96,16 @@ void Shield::Draw(sf::RenderWindow& window)
 		return;
 
 	window.draw(_shape);
+}
+void Shield::DrawDebugCollider(sf::RenderWindow& window)
+{
+	sf::Vector2f size{ _collider.GetWidth(), _collider.GetHeight() };
+
+	sf::RectangleShape debug(size);
+	debug.setOrigin(size / 2.f);                 // l'origine du collider est son centre
+	debug.setPosition(_collider.GetOrigin());
+	debug.setFillColor(sf::Color::Transparent);
+	debug.setOutlineColor(_isBroken ? sf::Color::Red : sf::Color::Green);
+	debug.setOutlineThickness(2.f);
+	window.draw(debug);
 }
