@@ -14,7 +14,7 @@ struct PlayerStats
 	float BulletScale = 6.f;
 	float BulletSpeed = 400.f;
 	float UltraBallSpeedMultiplier = 3.f;
-	sf::Color BulletColor = sf::Color(60, 140, 255);
+	sf::Color BulletColor = sf::Color::Blue;
 };
 
 class Player : public ICollidable

@@ -11,7 +11,7 @@
 Player::Player(BulletManager& bullets, const PlayerStats& stats)
 	: _collider(scale * 0.48f, position),
 	_stats(stats),
-	_shoot(bullets, BulletType::Regular, stats.FireInterval, 0.f, 1, true) // 1 balle par salve, pas de cooldown
+	_shoot(bullets, BulletType::Regular, stats.FireInterval, 0.f, 1, true)
 {
 	shape.setPointCount(3);
 
@@ -20,7 +20,7 @@ Player::Player(BulletManager& bullets, const PlayerStats& stats)
 	shape.setPoint(2, sf::Vector2f(-scale * 0.5f, -scale * 0.8f));
 
 	shape.setOrigin(shape.getGeometricCenter());
-	shape.setFillColor(sf::Color(255, 255, 255));
+	shape.setFillColor(sf::Color::Blue);
 
 	position = sf::Vector2f(300, 400);
 	velocity = { 0, 0 };

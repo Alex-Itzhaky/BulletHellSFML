@@ -42,7 +42,7 @@ public:
 
 struct Contact
 {
-	sf::Vector2f normal;   // de l'obstacle vers le cercle
+	sf::Vector2f normal;
 	float penetration;
 };
 

@@ -57,12 +57,10 @@ void Shield::OnCollisionEnter()
 	{
 		if (dynamic_cast<UltraBullet*>(b))
 		{
-			//Casse
 			_isBroken = true;
 		}
 		else
 		{
-			//Casse le bullet
 			if (b->IsBulletFromPlayer())
 			{
 			b->~Bullet();
@@ -70,19 +68,6 @@ void Shield::OnCollisionEnter()
 			}
 		}
 	}
-
-	//Placeholder en attendant de voir l'implémentation de bullet ^^
-	//switch (bullet.GetType())
-	//{
-	//case BulletType::Regular:
-	//	bullet.Destroy();
-	//	break;
-	//case BulletType::Ultraball:
-	//	Break();
-	//	break;
-	//}
-
-	
 }
 
 void Shield::Break()
@@ -107,7 +92,7 @@ void Shield::DrawDebugCollider(sf::RenderWindow& window)
 	sf::Vector2f size{ _collider.GetWidth(), _collider.GetHeight() };
 
 	sf::RectangleShape debug(size);
-	debug.setOrigin(size / 2.f);                 // l'origine du collider est son centre
+	debug.setOrigin(size / 2.f);
 	debug.setPosition(_collider.GetOrigin());
 	debug.setFillColor(sf::Color::Transparent);
 	debug.setOutlineColor(_isBroken ? sf::Color::Red : sf::Color::Green);

@@ -22,7 +22,6 @@ bool Shoot::StartBurst()
 		return false;
 
 	_bulletsLeft = _bulletsPerBurst;
-	// _intervalTimer n'est plus remis à 0 : le délai du dernier tir reste valable
 	return true;
 }
 
@@ -36,7 +35,7 @@ bool Shoot::Update(float dt)
 	if (_cooldownTimer > 0.f)
 		_cooldownTimer -= dt;
 	if (_intervalTimer > 0.f)
-		_intervalTimer -= dt; // décompté en permanence, pas seulement pendant une salve
+		_intervalTimer -= dt;
 
 	if (!IsBursting() || _intervalTimer > 0.f)
 		return false;
@@ -69,5 +68,5 @@ void Shoot::ShootBullet(sf::Vector2f pos, sf::Vector2f direction, float scale, f
 		break;
 	}
 
-	_bulletManager.AddBullet(bullet); // le manager en devient propriétaire
+	_bulletManager.AddBullet(bullet);
 }

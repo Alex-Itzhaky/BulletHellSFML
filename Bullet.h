@@ -61,7 +61,6 @@ protected:
 	sf::CircleShape shape;
 };
 
-//Placeholder
 class UltraBullet : public Bullet 
 {
 public:
@@ -69,16 +68,3 @@ public:
 		: Bullet(pos, direction, scale, speed, color, true) {
 	}
 };
-
-// Plus tard vvvv
-// class UltraBullet : public Bullet
-// {
-// public:
-// 	UltraBullet(Entity *owner, sf::Vector2f direction, float bounceCount, sf::Color color);
-
-// protected:
-// 	int bounceCount;
-// 	int damage = 2;
-// 	int penetrationCount = 2;
-// 	float speedMultiplier = 2.0f;
-// };

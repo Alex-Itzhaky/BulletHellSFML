@@ -1,5 +1,3 @@
-// ProjectGeometry.cpp : Ce fichier contient la fonction 'main'. L'exécution du programme commence et se termine à cet endroit.
-//
 #include <SFML/Graphics.hpp>
 #include <algorithm>
 #include <iostream>
@@ -37,7 +35,6 @@ int main()
                 window.close();
         }
 
-        // Execute every frame
 
         HandleGame(enemyBullets, playerBullets, player, enemy, deltaTime, window);
         GameDraw(enemyBullets, playerBullets, player, enemy, window);

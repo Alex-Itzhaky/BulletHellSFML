@@ -4,22 +4,6 @@
 #include <algorithm>
 #include "CollisionManager.h"
 
-//Placeholder
-class Player;
-
-
-namespace
-{
-	constexpr float TurnSpeed = 90.f;          
-	constexpr float FireRate = 0.15f;          
-	constexpr float ShotCooldown = 2.f;        
-	constexpr int   BulletsPerBurst = 3;
-
-	constexpr float ShieldLengthFactor = 3.f;  
-	constexpr float ShieldThickness = 8.f;
-	constexpr float ShieldGap = 10.f;
-}
-
 Enemy::Enemy(BulletManager& manager, const EnemyStats& stats, sf::Vector2f pos, float size, const std::vector<ShieldSide>& shieldSides, Player& target) : _stats(stats), _position(pos), _target(target),
 _shoot(manager, BulletType::Regular, stats.FireRate, stats.ShotCooldown, stats.BulletsPerBurst, false),
 _collider(pos, size * 1.14f, size * 1.14f),
@@ -114,10 +98,10 @@ void Enemy::Die()
 	if (!hit)
 		return;
 
+	_isAlive = false;
 	for (Shield& shield : _shields)
 		shield.Break();
 
-	_isAlive = false;
 	for (Shield& shield : _shields)
 		CollisionManager::GetInstance().Unregister(&shield);
 	CollisionManager::GetInstance().Unregister(this);

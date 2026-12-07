@@ -2,7 +2,7 @@
 #include "bullet.h"
 #include "BulletType.h"
 
-class BulletManager; // forward declaration, pas d'include de Entity.h
+class BulletManager;
 
 class Shoot
 {
