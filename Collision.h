@@ -39,3 +39,11 @@ class ICollidable
 public:
 	virtual Collider* GetCollider() = 0;
 };
+
+struct Contact
+{
+	sf::Vector2f normal;   // de l'obstacle vers le cercle
+	float penetration;
+};
+
+bool ComputeContact(sf::Vector2f center, float radius, Collider* other, Contact& out);

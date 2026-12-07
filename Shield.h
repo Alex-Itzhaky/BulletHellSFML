@@ -11,15 +11,16 @@ class Shield : public ICollidable
 public:
 	Shield(ShieldSide side, sf::Vector2f ownerCenter, float ownerRadius,
 		float length, float thickness, float gap);
+	~Shield();
 
 	Collider* GetCollider() override;
 	void OnCollisionEnter();
 	void Draw(sf::RenderWindow& window);
 	bool IsBroken() const;
 	void DrawDebugCollider(sf::RenderWindow& window);
+	void Break();
 
 private:
-	void Break();
 
 	sf::RectangleShape _shape;
 	RectangleCollider _collider;

@@ -29,16 +29,18 @@
 class Bullet : public ICollidable
 {
 public:
-	~Bullet();
-	Bullet(sf::Vector2f direction, float scale, float speed, sf::Color color = sf::Color::White, bool isPlayer = false);
+	virtual ~Bullet();
+	Bullet(sf::Vector2f pos, sf::Vector2f direction, float scale, float speed, sf::Color color = sf::Color::White, bool isPlayer = false);
 	void update(float dt);
+	void draw(sf::RenderWindow& window);
 	//void SetOwner(Entity *NewOwner);
-	void draw(sf::RenderWindow &window);
 	void Bounce(sf::Vector2f normal);
 	bool IsBulletFromPlayer();
 	void SetPosition(sf::Vector2f pos);
 	bool IsAlive() const;
+	void KillBullet();
 	Collider* GetCollider() override;
+	void HandleCollisions();
 	// sf::Vector2f getPosition() const { return shape.getPosition(); }
 
 protected:
@@ -60,7 +62,13 @@ protected:
 };
 
 //Placeholder
-class UltraBullet : public Bullet {};
+class UltraBullet : public Bullet 
+{
+public:
+	UltraBullet(sf::Vector2f pos, sf::Vector2f direction, float scale, float speed, sf::Color color)
+		: Bullet(pos, direction, scale, speed, color, true) {
+	}
+};
 
 // Plus tard vvvv
 // class UltraBullet : public Bullet

@@ -1,5 +1,6 @@
 #include "Enemy.h"
 #include "Player.h"
+#include "Bullet.h"
 #include <algorithm>
 #include "CollisionManager.h"
 
@@ -35,11 +36,24 @@ _rotator(stats.TurnSpeed)
 	CollisionManager::GetInstance().Register(this);
 	for (Shield& shield : _shields)
 	{
-		CollisionManager::GetInstance().Register(this);
+		CollisionManager::GetInstance().Register(&shield);
 	}
+}
+Enemy::~Enemy()
+{
+	for (Shield& shield : _shields)
+		CollisionManager::GetInstance().Unregister(&shield);
+	CollisionManager::GetInstance().Unregister(this);
 }
 void Enemy::Update(float dt)
 {
+	if (!_isAlive)
+		return;
+
+	Die();
+	if (!_isAlive)
+		return;
+
 	FaceTowards(_target.GetPosition(), dt);
 	
 	if (_shoot.Update(dt))
@@ -61,6 +75,9 @@ void Enemy::Update(float dt)
 
 void Enemy::Draw(sf::RenderWindow& window)
 {
+	if (!_isAlive)
+		return;
+
 	for (Shield& shield : _shields)
 	{
 		shield.Draw(window);
@@ -73,19 +90,37 @@ void Enemy::Draw(sf::RenderWindow& window)
 
 void Enemy::Die()
 {
-	std::list<Bullet*> collisions = CollisionManager::GetInstance().GetCollisionsOfType<Bullet>(this);
-	
-	if (collisions.empty())
+	if (!_isAlive)
 		return;
-	
-	for (Bullet* b : collisions)
+
+	bool hit = false;
+
+	for (Bullet* b : CollisionManager::GetInstance().GetCollisionsOfType<Bullet>(this))
 	{
-		if (b->IsBulletFromPlayer())
-		{
-			//Faire rebondir la balle
-			//Tuer ennemi
-		}
+		if (!b->IsBulletFromPlayer() || !b->IsAlive())
+			continue;
+
+		hit = true;
+
+		if (dynamic_cast<UltraBullet*>(b))
+			continue;
+
+		CircleCollider* bulletCollider = dynamic_cast<CircleCollider*>(b->GetCollider());
+		Contact contact;
+		if (bulletCollider && ComputeContact(bulletCollider->GetOrigin(), bulletCollider->GetRadius(), &_collider, contact))
+			b->Bounce(contact.normal);
 	}
+
+	if (!hit)
+		return;
+
+	for (Shield& shield : _shields)
+		shield.Break();
+
+	_isAlive = false;
+	for (Shield& shield : _shields)
+		CollisionManager::GetInstance().Unregister(&shield);
+	CollisionManager::GetInstance().Unregister(this);
 }
 
 std::vector<Shield>& Enemy::GetShields()
@@ -149,4 +184,9 @@ void Enemy::DrawDebugCollider(sf::RenderWindow& window)
 	debug.setOutlineColor(sf::Color::Green);
 	debug.setOutlineThickness(2.f);
 	window.draw(debug);
+}
+
+bool Enemy::IsAlive() const
+{
+	return _isAlive;
 }

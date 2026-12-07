@@ -1,21 +1,33 @@
 #pragma once
 #include <SFML/Graphics.hpp>
 #include "Collision.h"
+#include "Shoot.h"
+
+class BulletManager;
+
+struct PlayerStats
+{
+	float ScreenWidth = 1280.f;
+	float ScreenHeight = 720.f;
+
+	float FireInterval = 0.6f;
+	float BulletScale = 6.f;
+	float BulletSpeed = 400.f;
+	float UltraBallSpeedMultiplier = 3.f;
+	sf::Color BulletColor = sf::Color(60, 140, 255);
+};
 
 class Player : public ICollidable
 {
-private:
-	
 public:
-
-	Player();
+	Player(BulletManager& bullets, const PlayerStats& stats = PlayerStats());
+	~Player();
 	Player(const Player&) = delete;
 	Player& operator=(const Player&) = delete;
 
 	sf::ConvexShape shape;
 	sf::Vector2f position;
 	sf::Vector2f velocity;
-
 
 	float speed = 600.f;
 	float acceleration = 3600.f;
@@ -25,10 +37,24 @@ public:
 	sf::Vector2f GetPosition();
 	Collider* GetCollider() override;
 
+	bool IsAlive() const;
+	void Kill();
+
 	void movePlayer(float deltaTime);
 	void pointAtMouse(sf::RenderWindow& window);
+	void Update(float dt);
+	void HandleCollisions();
 	void drawPlayer(sf::ConvexShape shape, sf::RenderWindow& window);
-	void KillPlayer();
 
 	void drawDebugCollider(sf::RenderWindow& window);
+
+private:
+	void ResolveShields();
+	void ClampToScreen();
+
+	PlayerStats _stats;
+	Shoot _shoot;
+	sf::Vector2f _facingDir{ 1.f, 0.f };
+	bool _hasUltraBall = false;
+	bool _isAlive = true;
 };

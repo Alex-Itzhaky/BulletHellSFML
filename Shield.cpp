@@ -39,6 +39,11 @@ Shield::Shield(ShieldSide side, sf::Vector2f ownerCenter, float ownerRadius,
 
 }
 
+Shield::~Shield()
+{
+	CollisionManager::GetInstance().Unregister(this);
+}
+
 Collider* Shield::GetCollider() { return &_collider; }
 
 void Shield::OnCollisionEnter()

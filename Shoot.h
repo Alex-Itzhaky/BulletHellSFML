@@ -14,6 +14,9 @@ public:
 	bool IsBursting() const;
 	void ShootBullet(sf::Vector2f pos, sf::Vector2f direction, float scale, float speed, sf::Color color, bool isPlayer);
 
+	bool IsReady() const;
+	void SetBulletType(BulletType type);
+
 private:
 	BulletManager& _bulletManager;
 	BulletType _bulletType;

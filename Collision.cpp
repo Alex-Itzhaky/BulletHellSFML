@@ -75,4 +75,60 @@ bool RectangleCollider::IsColliding(Collider* collider)
 	return false;
 }
 
+bool ComputeContact(sf::Vector2f center, float radius, Collider* other, Contact& out)
+{
+	if (CircleCollider* circle = dynamic_cast<CircleCollider*>(other))
+	{
+		sf::Vector2f delta = center - circle->GetOrigin();
+		float dist = delta.length();
+		float penetration = radius + circle->GetRadius() - dist;
+		if (penetration <= 0.f)
+			return false;
 
+		out.normal = dist > 0.0001f ? delta / dist : sf::Vector2f{ 0.f, -1.f };
+		out.penetration = penetration;
+		return true;
+	}
+
+	if (RectangleCollider* rect = dynamic_cast<RectangleCollider*>(other))
+	{
+		sf::Vector2f c = rect->GetOrigin();
+		float halfW = rect->GetWidth() / 2.f;
+		float halfH = rect->GetHeight() / 2.f;
+
+		sf::Vector2f nearest{ std::clamp(center.x, c.x - halfW, c.x + halfW),
+							  std::clamp(center.y, c.y - halfH, c.y + halfH) };
+		sf::Vector2f delta = center - nearest;
+		float dist = delta.length();
+
+		if (dist > 0.0001f)
+		{
+			float penetration = radius - dist;
+			if (penetration <= 0.f)
+				return false;
+
+			out.normal = delta / dist;
+			out.penetration = penetration;
+			return true;
+		}
+
+		float dx = center.x - c.x;
+		float dy = center.y - c.y;
+		float px = halfW - std::abs(dx);
+		float py = halfH - std::abs(dy);
+
+		if (px < py)
+		{
+			out.normal = { dx < 0.f ? -1.f : 1.f, 0.f };
+			out.penetration = px + radius;
+		}
+		else
+		{
+			out.normal = { 0.f, dy < 0.f ? -1.f : 1.f };
+			out.penetration = py + radius;
+		}
+		return true;
+	}
+
+	return false;
+}

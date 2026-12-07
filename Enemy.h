@@ -36,6 +36,7 @@ public:
 	Enemy(BulletManager& manager, const EnemyStats& stats, sf::Vector2f pos, float size, const std::vector<ShieldSide>& shieldSides, Player& target);
 	Enemy(const Enemy&) = delete;
 	Enemy& operator=(const Enemy&) = delete;
+	~Enemy();
 
 	void Update(float dt);
 	void Draw(sf::RenderWindow& window);
@@ -47,8 +48,9 @@ public:
 	void FaceTowards(sf::Vector2f target, float dt);
 
 	void DrawDebugCollider(sf::RenderWindow& window);
-
+	bool IsAlive() const;
 private:
+	bool _isAlive = true;
 
 	void SetState(EnemyState state);
 	void UpdateReloading(float dt);
