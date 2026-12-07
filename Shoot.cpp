@@ -40,7 +40,7 @@ bool Shoot::Update(float dt)
 	if (!IsBursting() || _intervalTimer > 0.f)
 		return false;
 
-	--_bulletsLeft;
+	_bulletsLeft--;
 	_intervalTimer = _bulletInterval;
 
 	if (_bulletsLeft == 0)

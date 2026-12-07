@@ -55,7 +55,7 @@ void Bullet::Bounce(sf::Vector2f normal)
 	}
 
 	_facingDir = Reflect(_facingDir, normal);
-	++bounceCount;
+	bounceCount++;
 	speedCurrent = speedBase * (1 + (speedMultiplier * bounceCount));
 }
 

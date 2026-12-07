@@ -12,7 +12,7 @@ struct PlayerStats
 
 	float FireInterval = 0.6f;
 	float BulletScale = 6.f;
-	float BulletSpeed = 400.f;
+	float BulletSpeed = 300.f;
 	float UltraBallSpeedMultiplier = 3.f;
 	sf::Color BulletColor = sf::Color::Blue;
 };
