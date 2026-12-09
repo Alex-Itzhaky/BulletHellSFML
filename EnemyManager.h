@@ -22,6 +22,7 @@ public:
     EnemyManager(BulletManager &BulletManager, const EnemyManager &) = delete;
     EnemyManager &operator=(const EnemyManager &) = delete;
     void update(float dt);
+    void draw(sf::RenderWindow& window);
 
     std::vector<Enemy *> GetEnemyList();
     void AddEnemyToList(Enemy *target);

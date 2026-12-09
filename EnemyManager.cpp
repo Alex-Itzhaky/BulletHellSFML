@@ -189,9 +189,21 @@ void EnemyManager::CreateEnemy(EnemyPreset index, sf::Vector2f position)
     enemyList.push_back(enemy);
 }
 
-void EnemyManager::update(float dt) {
-
-};
+void EnemyManager::update(float dt) 
+{
+    for (Enemy* e : enemyList)
+    {
+        e->Update(dt);
+    }
+}
+void EnemyManager::draw(sf::RenderWindow& window)
+{
+    for (Enemy* e : enemyList)
+    {
+        e->Draw(window);
+    }
+}
+;
 
 void EnemyManager::SetTarget(Player &target)
 {
