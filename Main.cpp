@@ -5,6 +5,8 @@
 #include "Enemy.h"
 #include "BulletManager.h"
 #include "CollisionManager.h"
+#include "GameLoop.h"
+#include "TimeManager.h"
 
 void HandleGame(BulletManager& bulletsEnemy, BulletManager& bulletsPlayer, Player& player, Enemy& enemy, float deltaTime, sf::RenderWindow& window);
 void GameDraw(BulletManager& bulletsEnemy, BulletManager& bulletsPlayer, Player& player, Enemy& enemy, sf::RenderWindow& window);
@@ -25,9 +27,13 @@ int main()
     Enemy enemy(enemyBullets, enemyStats, { 200.f, 200.f }, 30.f,
         { ShieldSide::Right, ShieldSide::Bottom }, player);
 
+    GameLoop::GetInstance().Intro(window);
+
+
+
     while (window.isOpen())
     {
-        float deltaTime = clock.restart().asSeconds();
+        float deltaTime = clock.restart().asSeconds() * TimeManager::GetInstance().timeScale;
 
         while (const auto event = window.pollEvent())
         {
@@ -37,7 +43,7 @@ int main()
 
 
         HandleGame(enemyBullets, playerBullets, player, enemy, deltaTime, window);
-        GameDraw(enemyBullets, playerBullets, player, enemy, window);
+        GameDraw(enemyBullets, playerBullets ,player, enemy, window);
     }
 }
 
@@ -61,6 +67,7 @@ void GameDraw(BulletManager& bulletsEnemy, BulletManager& bulletsPlayer, Player&
 {
     window.clear();
     {
+        GameLoop::GetInstance().DrawText(window);
         player.drawPlayer(player.shape, window);
         player.drawDebugCollider(window);
         enemy.Draw(window);              
