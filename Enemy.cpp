@@ -3,11 +3,13 @@
 #include "Bullet.h"
 #include <algorithm>
 #include "CollisionManager.h"
+#include "EnemyManager.h"
 
-Enemy::Enemy(BulletManager& manager, const EnemyStats& stats, sf::Vector2f pos, float size, const std::vector<ShieldSide>& shieldSides, Player& target) : _stats(stats), _position(pos), _target(target),
-_shoot(manager, BulletType::Regular, stats.FireRate, stats.ShotCooldown, stats.BulletsPerBurst, false),
-_collider(pos, size * 1.14f, size * 1.14f),
-_rotator(stats.TurnSpeed)
+Enemy::Enemy(BulletManager &bm, const EnemyStats &stats, sf::Vector2f pos, float size, const std::vector<ShieldSide> &shieldSides, Player &target)
+	: _stats(stats), _position(pos), _target(target),
+	  _shoot(bm, BulletType::Regular, stats.FireRate, stats.ShotCooldown, stats.BulletsPerBurst, false),
+	  _collider(pos, size * 1.14f, size * 1.14f),
+	  _rotator(stats.TurnSpeed), _bulletManager(&bm), _player(&target)
 {
 	_shape.setPointCount(5);
 	_shape.setPosition(_position);
@@ -17,17 +19,21 @@ _rotator(stats.TurnSpeed)
 
 	SpawnShields(shieldSides, size);
 
-	CollisionManager::GetInstance().Register(this);
-	for (Shield& shield : _shields)
+	CollisionManager::GetInstance()
+		.Register(this);
+	for (Shield &shield : _shields)
 	{
 		CollisionManager::GetInstance().Register(&shield);
 	}
 }
 Enemy::~Enemy()
 {
-	for (Shield& shield : _shields)
+	for (Shield &shield : _shields)
 		CollisionManager::GetInstance().Unregister(&shield);
 	CollisionManager::GetInstance().Unregister(this);
+
+	EnemyManager::GetInstance()
+		.RemoveEnemyToList(this);
 }
 void Enemy::Update(float dt)
 {
@@ -39,7 +45,7 @@ void Enemy::Update(float dt)
 		return;
 
 	FaceTowards(_target.GetPosition(), dt);
-	
+
 	if (_shoot.Update(dt))
 	{
 		sf::Vector2f buletSpawnPos = _position + _facingDir * _shape.getRadius();
@@ -48,21 +54,21 @@ void Enemy::Update(float dt)
 
 	switch (_state)
 	{
-	case EnemyState::Reloading: 
-		UpdateReloading(dt); 
+	case EnemyState::Reloading:
+		UpdateReloading(dt);
 		break;
-	case EnemyState::Shooting:  
-		UpdateShooting();    
+	case EnemyState::Shooting:
+		UpdateShooting();
 		break;
 	}
 }
 
-void Enemy::Draw(sf::RenderWindow& window)
+void Enemy::Draw(sf::RenderWindow &window)
 {
 	if (!_isAlive)
 		return;
 
-	for (Shield& shield : _shields)
+	for (Shield &shield : _shields)
 	{
 		shield.Draw(window);
 		shield.DrawDebugCollider(window);
@@ -79,17 +85,17 @@ void Enemy::Die()
 
 	bool hit = false;
 
-	for (Bullet* b : CollisionManager::GetInstance().GetCollisionsOfType<Bullet>(this))
+	for (Bullet *b : CollisionManager::GetInstance().GetCollisionsOfType<Bullet>(this))
 	{
 		if (!b->IsBulletFromPlayer() || !b->IsAlive())
 			continue;
 
 		hit = true;
 
-		if (dynamic_cast<UltraBullet*>(b))
+		if (dynamic_cast<UltraBullet *>(b))
 			continue;
 
-		CircleCollider* bulletCollider = dynamic_cast<CircleCollider*>(b->GetCollider());
+		CircleCollider *bulletCollider = dynamic_cast<CircleCollider *>(b->GetCollider());
 		Contact contact;
 		if (bulletCollider && ComputeContact(bulletCollider->GetOrigin(), bulletCollider->GetRadius(), &_collider, contact))
 			b->Bounce(contact.normal);
@@ -99,15 +105,15 @@ void Enemy::Die()
 		return;
 
 	_isAlive = false;
-	for (Shield& shield : _shields)
+	for (Shield &shield : _shields)
 		shield.Break();
 
-	for (Shield& shield : _shields)
+	for (Shield &shield : _shields)
 		CollisionManager::GetInstance().Unregister(&shield);
 	CollisionManager::GetInstance().Unregister(this);
 }
 
-std::vector<Shield>& Enemy::GetShields()
+std::vector<Shield> &Enemy::GetShields()
 {
 	return _shields;
 }
@@ -133,16 +139,15 @@ void Enemy::UpdateShooting()
 		SetState(EnemyState::Reloading);
 }
 
-void Enemy::SpawnShields(const std::vector<ShieldSide>& sides, float size)
+void Enemy::SpawnShields(const std::vector<ShieldSide> &sides, float size)
 {
 	if (sides.empty())
 		return;
 
-	for (ShieldSide side : { ShieldSide::Top, ShieldSide::Bottom, ShieldSide::Left, ShieldSide::Right })
+	for (ShieldSide side : {ShieldSide::Top, ShieldSide::Bottom, ShieldSide::Left, ShieldSide::Right})
 	{
 		if (std::find(sides.begin(), sides.end(), side) == sides.end())
 			continue;
-
 
 		_shields.push_back(Shield(side, _position, size, size * _stats.ShieldLengthFactor, _stats.ShieldThickness, _stats.ShieldGap));
 	}
@@ -155,11 +160,11 @@ void Enemy::FaceTowards(sf::Vector2f target, float dt)
 	_shape.setRotation(sf::degrees(_rotator.GetAngle()));
 }
 
-Collider* Enemy::GetCollider() { return &_collider; }
+Collider *Enemy::GetCollider() { return &_collider; }
 
-void Enemy::DrawDebugCollider(sf::RenderWindow& window)
+void Enemy::DrawDebugCollider(sf::RenderWindow &window)
 {
-	sf::Vector2f size{ _collider.GetWidth(), _collider.GetHeight() };
+	sf::Vector2f size{_collider.GetWidth(), _collider.GetHeight()};
 
 	sf::RectangleShape debug(size);
 	debug.setOrigin(size / 2.f);
