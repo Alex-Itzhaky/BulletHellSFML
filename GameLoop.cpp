@@ -1,5 +1,6 @@
 #include "GameLoop.h"
 #include "TimeManager.h"
+#include "WaveManager.h"
 #include <iostream>
 
 GameLoop::GameLoop()
@@ -15,48 +16,50 @@ GameLoop::GameLoop()
 
 void GameLoop::Intro(sf::RenderWindow& window)
 {
-	gameState = Ongoing;
 
 	introText.setCharacterSize(50);
-	introText.setPosition(window.getView().getCenter() - sf::Vector2f(200, 200));
-	introText.setFillColor(sf::Color(200, 200, 200));
+	introText.setPosition(window.getView().getCenter() - sf::Vector2f(200, 100));
+	introText.setFillColor(sf::Color(255, 255, 255));
 
-	waveCounter.setCharacterSize(200);
-	waveCounter.setPosition(window.getView().getCenter());
+	waveCounter.setCharacterSize(400);
+	waveCounter.setPosition(window.getView().getCenter() - sf::Vector2f(100, 300));
 	waveCounter.setFillColor(sf::Color(50, 50, 50));
 
 	deathText.setCharacterSize(50);
-	deathText.setPosition(window.getView().getCenter() - sf::Vector2f(200, 200));
-	deathText.setFillColor(sf::Color(200, 200, 200));
+	deathText.setPosition(window.getView().getCenter() - sf::Vector2f(200, 100));
+	deathText.setFillColor(sf::Color(255, 255, 255));
 
-	//call first wave from waveManager
+	WaveManager::GetInstance().SpawnTutorialWave();
 }
 
 void GameLoop::WaveTransition()
 {
+	if (gameState == GameState::Start) gameState = GameState::Ongoing;
+	
 	waveCount += 1;
 	waveCounter.setString(std::to_string(waveCount));
-	//call next wave from waveManager
+	WaveManager::GetInstance().CreateWave();
+	WaveManager::GetInstance().SpawnWave();
 }
 
 void GameLoop::GameOver()
 {
 	gameState = End;
-	deathText.setString("Game Over, you reached wave" + std::to_string(waveCount));
-	TimeManager::GetInstance().AdjustTimeScale(0.35);
+	deathText.setString("Game Over, you reached wave " + std::to_string(waveCount));
+	TimeManager::GetInstance().AdjustTimeScale(0.35f);
 }
 
 void GameLoop::DrawText(sf::RenderWindow& window)
 {
 	switch (gameState)
 	{
-	case Start:
+	case GameState::Start:
 		window.draw(introText);
 	break;
-	case Ongoing:
+	case GameState::Ongoing:
 		window.draw(waveCounter);
 	break;
-	case End:
+	case GameState::End:
 		window.draw(deathText);
 	break;
 

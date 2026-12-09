@@ -16,52 +16,53 @@ enum class EnemyState
 
 struct EnemyStats
 {
-	float TurnSpeed = 90.f;
-	float FireRate = 0.15f;
-	float ShotCooldown = 0.f;
-	int   BulletsPerBurst = 3;
+	float TurnSpeed = 90.f;	  // Rotation speed toward target (deg/s)
+	float FireRate = 0.15f;	  // Delay between bullets in a burst (s)
+	float ShotCooldown = 0.f; // Cooldown between bursts (s)
+	int BulletsPerBurst = 3;  // Number of bullets per burst
 
-	float BulletScale = 6.f;
-	float BulletSpeed = 300.f;
+	float BulletScale = 6.f;   // Bullet size/radius
+	float BulletSpeed = 300.f; // Bullet travel speed
 
-	float ShieldLengthFactor = 3.f;
-	float ShieldThickness = 8.f;
-	float ShieldGap = 10.f;
+	float ShieldLengthFactor = 3.f; // Shield length multiplier (size * factor)
+	float ShieldThickness = 8.f;	// Shield thickness (px)
+	float ShieldGap = 10.f;			// Distance between enemy and shields (px)
 };
 
 class Enemy : public ICollidable
 {
-	
+
 public:
-	Enemy(BulletManager& manager, const EnemyStats& stats, sf::Vector2f pos, float size, const std::vector<ShieldSide>& shieldSides, Player& target);
-	Enemy(const Enemy&) = delete;
-	Enemy& operator=(const Enemy&) = delete;
+	Enemy(BulletManager &manager, const EnemyStats &stats, sf::Vector2f pos, float size, const std::vector<ShieldSide> &shieldSides, Player &target);
+	Enemy(const Enemy &) = delete;
+	Enemy &operator=(const Enemy &) = delete;
 	~Enemy();
 
 	void Update(float dt);
-	void Draw(sf::RenderWindow& window);
+	void Draw(sf::RenderWindow &window);
 
 	void Die();
-	std::vector<Shield>& GetShields();
-	Collider* GetCollider() override;
+	std::vector<Shield> &GetShields();
+	Collider *GetCollider() override;
 
 	void FaceTowards(sf::Vector2f target, float dt);
 
-	void DrawDebugCollider(sf::RenderWindow& window);
+	void DrawDebugCollider(sf::RenderWindow &window);
 	bool IsAlive() const;
+
 private:
 	bool _isAlive = true;
 
 	void SetState(EnemyState state);
 	void UpdateReloading(float dt);
 	void UpdateShooting();
-	void SpawnShields(const std::vector<ShieldSide>& sides, float size);
+	void SpawnShields(const std::vector<ShieldSide> &sides, float size);
 
 	float ReloadDuration = 2.f;
 
 	EnemyState _state = EnemyState::Reloading;
 	float _reloadTimer = ReloadDuration;
-	Player& _target;
+	Player &_target;
 	std::vector<Shield> _shields;
 	sf::Vector2f _position;
 	sf::Vector2f _facingDir;
@@ -71,4 +72,7 @@ private:
 	RectangleCollider _collider;
 	sf::CircleShape _shape;
 	EnemyStats _stats;
+
+	BulletManager *_bulletManager = nullptr;
+	Player *_player = nullptr;
 };

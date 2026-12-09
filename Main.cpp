@@ -4,16 +4,18 @@
 #include "Player.h"
 #include "Enemy.h"
 #include "BulletManager.h"
+#include "EnemyManager.h"
 #include "CollisionManager.h"
+#include "WaveManager.h"
 #include "GameLoop.h"
 #include "TimeManager.h"
 
-void HandleGame(BulletManager& bulletsEnemy, BulletManager& bulletsPlayer, Player& player, Enemy& enemy, float deltaTime, sf::RenderWindow& window);
-void GameDraw(BulletManager& bulletsEnemy, BulletManager& bulletsPlayer, Player& player, Enemy& enemy, sf::RenderWindow& window);
+void HandleGame(BulletManager &bulletsEnemy, BulletManager &bulletsPlayer, Player &player, float deltaTime, sf::RenderWindow &window);
+void GameDraw(BulletManager &bulletsEnemy, BulletManager &bulletsPlayer, Player &player, sf::RenderWindow &window);
 
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode({ 1280, 720 }), "Game");
+    sf::RenderWindow window(sf::VideoMode({1280, 720}), "Game");
     window.setFramerateLimit(60);
     sf::Clock clock;
 
@@ -23,9 +25,11 @@ int main()
     PlayerStats playerStats;
     Player player(playerBullets, playerStats);
 
-    EnemyStats enemyStats;
-    Enemy enemy(enemyBullets, enemyStats, { 200.f, 200.f }, 30.f,
-        { ShieldSide::Right, ShieldSide::Bottom }, player);
+    EnemyManager::GetInstance().SetBulletManager(enemyBullets);
+    EnemyManager::GetInstance().SetTarget(player);
+
+    //EnemyManager::GetInstance()
+    //    .CreateEnemy(EnemyPreset::Boss3, {250.f, 250.f});
 
     GameLoop::GetInstance().Intro(window);
 
@@ -41,20 +45,19 @@ int main()
                 window.close();
         }
 
-
-        HandleGame(enemyBullets, playerBullets, player, enemy, deltaTime, window);
-        GameDraw(enemyBullets, playerBullets ,player, enemy, window);
+        HandleGame(enemyBullets, playerBullets, player, deltaTime, window);
+        GameDraw(enemyBullets, playerBullets, player, window);
     }
 }
 
-void HandleGame(BulletManager& bulletsEnemy, BulletManager& bulletsPlayer, Player& player, Enemy& enemy, float deltaTime, sf::RenderWindow& window)
+void HandleGame(BulletManager &bulletsEnemy, BulletManager &bulletsPlayer, Player &player, float deltaTime, sf::RenderWindow &window)
 {
     player.movePlayer(deltaTime);
     player.pointAtMouse(window);
-    player.Update(deltaTime);          
-    player.HandleCollisions();         
+    player.Update(deltaTime);
+    player.HandleCollisions();
 
-    enemy.Update(deltaTime);
+    EnemyManager::GetInstance().update(deltaTime);
 
     bulletsEnemy.Update(deltaTime);
     bulletsPlayer.Update(deltaTime);
@@ -63,14 +66,14 @@ void HandleGame(BulletManager& bulletsEnemy, BulletManager& bulletsPlayer, Playe
     bulletsPlayer.DestroyDeadBullets();
 }
 
-void GameDraw(BulletManager& bulletsEnemy, BulletManager& bulletsPlayer, Player& player, Enemy& enemy, sf::RenderWindow& window)
+void GameDraw(BulletManager &bulletsEnemy, BulletManager &bulletsPlayer, Player &player, sf::RenderWindow &window)
 {
     window.clear();
     {
         GameLoop::GetInstance().DrawText(window);
         player.drawPlayer(player.shape, window);
         player.drawDebugCollider(window);
-        enemy.Draw(window);              
+        EnemyManager::GetInstance().draw(window);
         bulletsEnemy.Draw(window);
         bulletsPlayer.Draw(window);
     }

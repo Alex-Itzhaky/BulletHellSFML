@@ -19,7 +19,7 @@ class GameLoop
 
 		sf::Font font; 
 	
-		float waveCount;
+		int waveCount;
 		GameState gameState = Start;
 
 		sf::Text introText{font, "Eliminate the enemy.", 24 };
