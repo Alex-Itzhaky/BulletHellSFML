@@ -7,6 +7,8 @@
 #include "EnemyManager.h"
 #include "CollisionManager.h"
 #include "WaveManager.h"
+#include "GameLoop.h"
+#include "TimeManager.h"
 
 void HandleGame(BulletManager &bulletsEnemy, BulletManager &bulletsPlayer, Player &player, float deltaTime, sf::RenderWindow &window);
 void GameDraw(BulletManager &bulletsEnemy, BulletManager &bulletsPlayer, Player &player, sf::RenderWindow &window);
@@ -26,14 +28,16 @@ int main()
     EnemyManager::GetInstance().SetBulletManager(enemyBullets);
     EnemyManager::GetInstance().SetTarget(player);
 
-    WaveManager::GetInstance().CreateWave();
-    WaveManager::GetInstance().SpawnWave();
     //EnemyManager::GetInstance()
     //    .CreateEnemy(EnemyPreset::Boss3, {250.f, 250.f});
 
+    GameLoop::GetInstance().Intro(window);
+
+
+
     while (window.isOpen())
     {
-        float deltaTime = clock.restart().asSeconds();
+        float deltaTime = clock.restart().asSeconds() * TimeManager::GetInstance().timeScale;
 
         while (const auto event = window.pollEvent())
         {
@@ -66,6 +70,7 @@ void GameDraw(BulletManager &bulletsEnemy, BulletManager &bulletsPlayer, Player 
 {
     window.clear();
     {
+        GameLoop::GetInstance().DrawText(window);
         player.drawPlayer(player.shape, window);
         player.drawDebugCollider(window);
         EnemyManager::GetInstance().draw(window);

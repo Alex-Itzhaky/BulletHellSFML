@@ -28,12 +28,10 @@ Enemy::Enemy(BulletManager &bm, const EnemyStats &stats, sf::Vector2f pos, float
 }
 Enemy::~Enemy()
 {
+
 	for (Shield &shield : _shields)
 		CollisionManager::GetInstance().Unregister(&shield);
 	CollisionManager::GetInstance().Unregister(this);
-
-	EnemyManager::GetInstance()
-		.RemoveEnemyToList(this);
 }
 void Enemy::Update(float dt)
 {
@@ -111,6 +109,9 @@ void Enemy::Die()
 	for (Shield &shield : _shields)
 		CollisionManager::GetInstance().Unregister(&shield);
 	CollisionManager::GetInstance().Unregister(this);
+
+	EnemyManager::GetInstance()
+		.RemoveEnemyToList(this);
 }
 
 std::vector<Shield> &Enemy::GetShields()

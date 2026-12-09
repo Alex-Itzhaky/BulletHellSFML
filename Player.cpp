@@ -7,6 +7,7 @@
 #include "Bullet.h"
 #include "Enemy.h"
 #include "Shield.h"
+#include "GameLoop.h"
 
 Player::Player(BulletManager& bullets, const PlayerStats& stats)
 	: _collider(scale * 0.48f, position),
@@ -59,6 +60,8 @@ void Player::Kill()
 	velocity = { 0.f, 0.f };
 	CollisionManager::GetInstance().Unregister(this);
 	std::cout << "Le joueur est mort" << '\n';
+
+	GameLoop::GetInstance().GameOver();
 }
 
 void Player::ResetPlayer()
