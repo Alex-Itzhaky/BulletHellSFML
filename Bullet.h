@@ -2,43 +2,21 @@
 #include <SFML/Graphics.hpp>
 #include <iostream>
 #include "Collision.h"
-
-//class Entity;
-
-// class Entity
-//{
-// public:
-//	sf::Vector2f position;
-//	sf::Vector2f direction = {1.0f, 1.0f};
-//
-//	// TEMP
-//	sf::CircleShape shape{20.f};
-//
-//	Entity(sf::Vector2f pos)
-//	{
-//		position = pos;
-//		// Center the origin so the position matches the middle of the shape
-//		shape.setOrigin({20.f, 20.f});
-//		shape.setPosition(pos);
-//		shape.setFillColor(sf::Color::Cyan);
-//	}
-//
-//	sf::Vector2f getPosition() const { return shape.getPosition(); }
-// };
+#include "TrailRenderer.h"
 
 class Bullet : public ICollidable
 {
 public:
 	virtual ~Bullet();
 	Bullet(sf::Vector2f pos, sf::Vector2f direction, float scale, float speed, sf::Color color = sf::Color::White, bool isPlayer = false);
-	void update(float dt);
-	void draw(sf::RenderWindow& window);
+	virtual void update(float dt);
+	virtual void draw(sf::RenderWindow& window);
 	//void SetOwner(Entity *NewOwner);
 	void Bounce(sf::Vector2f normal);
 	bool IsBulletFromPlayer();
 	void SetPosition(sf::Vector2f pos);
 	bool IsAlive() const;
-	void KillBullet();
+	virtual void KillBullet();
 	Collider* GetCollider() override;
 	void HandleCollisions();
 	// sf::Vector2f getPosition() const { return shape.getPosition(); }
@@ -64,7 +42,11 @@ protected:
 class UltraBullet : public Bullet 
 {
 public:
-	UltraBullet(sf::Vector2f pos, sf::Vector2f direction, float scale, float speed, sf::Color color)
-		: Bullet(pos, direction, scale, speed, color, true) {
-	}
+	UltraBullet(sf::Vector2f pos, sf::Vector2f direction, float scale, float speed, sf::Color color);
+
+	void update(float dt) override;
+	void draw(sf::RenderWindow& window) override;
+	void KillBullet() override;
+private:
+	TrailRenderer trail;
 };

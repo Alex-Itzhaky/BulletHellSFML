@@ -61,6 +61,12 @@ void Player::Kill()
 	std::cout << "Le joueur est mort" << '\n';
 }
 
+void Player::ResetPlayer()
+{
+	_isAlive = true;
+	CollisionManager::GetInstance().Register(this);
+}
+
 void Player::movePlayer(float deltaTime)
 {
 	if (!_isAlive)

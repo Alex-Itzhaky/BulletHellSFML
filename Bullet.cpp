@@ -5,6 +5,7 @@
 #include "Player.h"
 #include <algorithm>
 #include <cmath>
+#include "FeedbackShakeValue.h"
 
 namespace
 {
@@ -28,7 +29,7 @@ namespace
 
 Bullet::Bullet(sf::Vector2f pos, sf::Vector2f direction, float scale, float speed, sf::Color color, bool isPlayer)
 	: speedBase(speed), scale(scale), shape(scale), damage(1), bounceMax(4), bounceCount(0), color(color),
-	_facingDir(direction), _position(pos), isAlive(true), speedMultiplier(0.5f), speedCurrent(speed),
+	_facingDir(direction), _position(pos), isAlive(true), speedMultiplier(0.25f), speedCurrent(speed),
 	isFromPlayer(isPlayer), _col(scale, pos)
 {
 	shape.setRadius(scale);
@@ -163,4 +164,29 @@ void Bullet::update(float dt)
 void Bullet::draw(sf::RenderWindow& window)
 {
 	window.draw(shape);
+}
+
+UltraBullet::UltraBullet(sf::Vector2f pos, sf::Vector2f direction, float scale, float speed, sf::Color color) : 
+	Bullet(pos, direction, scale, speed, color, true), 
+	trail(50, shape) 
+{
+	trail.Init();
+}
+
+void UltraBullet::update(float dt)
+{
+	Bullet::update(dt);
+	trail.Update(dt);
+}
+
+void UltraBullet::draw(sf::RenderWindow& window)
+{
+	Bullet::draw(window);
+	trail.Draw(window);
+}
+
+void UltraBullet::KillBullet()
+{
+	Bullet::KillBullet();
+	trail.Stop();
 }
