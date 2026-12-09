@@ -6,7 +6,7 @@
 #include "EnemyManager.h"
 
 Enemy::Enemy(BulletManager &bm, const EnemyStats &stats, sf::Vector2f pos, float size, const std::vector<ShieldSide> &shieldSides, Player &target)
-	: _stats(stats), _position(pos), _target(target),
+	: _stats(stats), _enemyBulletStats(stats.bulletStats), _position(pos), _target(target),
 	  _shoot(bm, BulletType::Regular, stats.FireRate, stats.ShotCooldown, stats.BulletsPerBurst, false),
 	  _collider(pos, size * 1.14f, size * 1.14f),
 	  _rotator(stats.TurnSpeed), _bulletManager(&bm), _player(&target)
@@ -49,7 +49,7 @@ void Enemy::Update(float dt)
 	if (_shoot.Update(dt))
 	{
 		sf::Vector2f buletSpawnPos = _position + _facingDir * _shape.getRadius();
-		_shoot.ShootBullet(buletSpawnPos, _facingDir, _stats.BulletScale, _stats.BulletSpeed, sf::Color::Red, false);
+		_shoot.ShootBullet(buletSpawnPos, _facingDir, _enemyBulletStats, _enemyBulletStats.speedBase, sf::Color::Red, false);
 	}
 
 	switch (_state)
@@ -161,6 +161,7 @@ void Enemy::FaceTowards(sf::Vector2f target, float dt)
 }
 
 Collider *Enemy::GetCollider() { return &_collider; }
+BulletStats Enemy::GetBulletStats() { return _enemyBulletStats; };
 
 void Enemy::DrawDebugCollider(sf::RenderWindow &window)
 {

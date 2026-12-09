@@ -8,10 +8,10 @@
 #include "Enemy.h"
 #include "Shield.h"
 
-Player::Player(BulletManager& bullets, const PlayerStats& stats)
+Player::Player(BulletManager &bullets, const PlayerStats &stats)
 	: _collider(scale * 0.48f, position),
-	_stats(stats),
-	_shoot(bullets, BulletType::Regular, stats.FireInterval, 0.f, 1, true)
+	  _stats(stats),
+	  _shoot(bullets, BulletType::Regular, stats.FireInterval, 0.f, 1, true)
 {
 	shape.setPointCount(3);
 
@@ -23,7 +23,7 @@ Player::Player(BulletManager& bullets, const PlayerStats& stats)
 	shape.setFillColor(sf::Color::Blue);
 
 	position = sf::Vector2f(300, 400);
-	velocity = { 0, 0 };
+	velocity = {0, 0};
 	shape.setPosition(position);
 	_collider.SetOrigin(position);
 
@@ -40,7 +40,7 @@ sf::Vector2f Player::GetPosition()
 	return position;
 }
 
-Collider* Player::GetCollider()
+Collider *Player::GetCollider()
 {
 	return &_collider;
 }
@@ -56,7 +56,7 @@ void Player::Kill()
 		return;
 
 	_isAlive = false;
-	velocity = { 0.f, 0.f };
+	velocity = {0.f, 0.f};
 	CollisionManager::GetInstance().Unregister(this);
 	std::cout << "Le joueur est mort" << '\n';
 }
@@ -101,7 +101,7 @@ void Player::movePlayer(float deltaTime)
 
 void Player::ResolveShields()
 {
-	for (Shield* shield : CollisionManager::GetInstance().GetCollisionsOfType<Shield>(this))
+	for (Shield *shield : CollisionManager::GetInstance().GetCollisionsOfType<Shield>(this))
 	{
 		if (shield->IsBroken())
 			continue;
@@ -126,13 +126,15 @@ void Player::ClampToScreen()
 	float x = std::clamp(position.x, margin, _stats.ScreenWidth - margin);
 	float y = std::clamp(position.y, margin, _stats.ScreenHeight - margin);
 
-	if (x != position.x) velocity.x = 0.f;
-	if (y != position.y) velocity.y = 0.f;
+	if (x != position.x)
+		velocity.x = 0.f;
+	if (y != position.y)
+		velocity.y = 0.f;
 
-	position = { x, y };
+	position = {x, y};
 }
 
-void Player::pointAtMouse(sf::RenderWindow& window)
+void Player::pointAtMouse(sf::RenderWindow &window)
 {
 	if (!_isAlive)
 		return;
@@ -156,15 +158,15 @@ void Player::Update(float dt)
 
 	if (_shoot.Update(dt))
 	{
-		sf::Vector2f spawnPos = position + _facingDir * (scale + _stats.BulletScale);
+		sf::Vector2f spawnPos = position + _facingDir * (scale + _playerBullet.scale);
 
 		_shoot.SetBulletType(_hasUltraBall ? BulletType::Ultraball : BulletType::Regular);
 		float bulletSpeed = _hasUltraBall
-			? _stats.BulletSpeed * _stats.UltraBallSpeedMultiplier
-			: _stats.BulletSpeed;
+								? _playerBullet.speedBase * _stats.UltraBallSpeedMultiplier
+								: _playerBullet.speedBase;
 		_hasUltraBall = false;
 
-		_shoot.ShootBullet(spawnPos, _facingDir, _stats.BulletScale, bulletSpeed, _stats.BulletColor, true);
+		_shoot.ShootBullet(spawnPos, _facingDir, _playerBullet, bulletSpeed, _stats.BulletColor, true);
 	}
 }
 
@@ -173,7 +175,7 @@ void Player::HandleCollisions()
 	if (!_isAlive)
 		return;
 
-	CollisionManager& collisions = CollisionManager::GetInstance();
+	CollisionManager &collisions = CollisionManager::GetInstance();
 
 	// Toucher un ennemi tue le joueur
 	if (!collisions.GetCollisionsOfType<Enemy>(this).empty())
@@ -182,7 +184,7 @@ void Player::HandleCollisions()
 		return;
 	}
 
-	for (Bullet* b : collisions.GetCollisionsOfType<Bullet>(this))
+	for (Bullet *b : collisions.GetCollisionsOfType<Bullet>(this))
 	{
 		if (!b->IsBulletFromPlayer())
 		{
@@ -190,7 +192,7 @@ void Player::HandleCollisions()
 			return;
 		}
 
-		if (dynamic_cast<UltraBullet*>(b))
+		if (dynamic_cast<UltraBullet *>(b))
 			continue;
 
 		b->KillBullet();
@@ -198,7 +200,7 @@ void Player::HandleCollisions()
 	}
 }
 
-void Player::drawPlayer(sf::ConvexShape shape, sf::RenderWindow& window)
+void Player::drawPlayer(sf::ConvexShape shape, sf::RenderWindow &window)
 {
 	if (!_isAlive)
 		return;
@@ -206,11 +208,11 @@ void Player::drawPlayer(sf::ConvexShape shape, sf::RenderWindow& window)
 	window.draw(shape);
 }
 
-void Player::drawDebugCollider(sf::RenderWindow& window)
+void Player::drawDebugCollider(sf::RenderWindow &window)
 {
 	float r = _collider.GetRadius();
 	sf::CircleShape debug(r);
-	debug.setOrigin({ r, r });
+	debug.setOrigin({r, r});
 	debug.setPosition(_collider.GetOrigin());
 	debug.setFillColor(sf::Color::Transparent);
 	debug.setOutlineColor(sf::Color::Green);

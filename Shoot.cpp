@@ -1,13 +1,12 @@
 #include "Shoot.h"
 #include "BulletManager.h"
 
-Shoot::Shoot(BulletManager& manager, BulletType bulletType, float bulletInterval, float cooldown, int bulletsPerBurst, bool isPlayer) :
-	_bulletType(bulletType),
-	_bulletInterval(bulletInterval),
-	_cooldown(cooldown),
-	_bulletsPerBurst(bulletsPerBurst),
-	_isFromPlayer(isPlayer),
-	_bulletManager(manager)
+Shoot::Shoot(BulletManager &manager, BulletType bulletType, float bulletInterval, float cooldown, int bulletsPerBurst, bool isPlayer) : _bulletType(bulletType),
+																																		_bulletInterval(bulletInterval),
+																																		_cooldown(cooldown),
+																																		_bulletsPerBurst(bulletsPerBurst),
+																																		_isFromPlayer(isPlayer),
+																																		_bulletManager(manager)
 {
 }
 
@@ -54,17 +53,17 @@ void Shoot::SetBulletType(BulletType type)
 	_bulletType = type;
 }
 
-void Shoot::ShootBullet(sf::Vector2f pos, sf::Vector2f direction, float scale, float speed, sf::Color color, bool isPlayer)
+void Shoot::ShootBullet(sf::Vector2f pos, sf::Vector2f direction, const BulletStats &bulletStats, float speed, sf::Color color, bool isPlayer)
 {
-	Bullet* bullet = nullptr;
+	Bullet *bullet = nullptr;
 
 	switch (_bulletType)
 	{
 	case BulletType::Ultraball:
-		bullet = new UltraBullet(pos, direction, scale, speed, color);
+		bullet = new UltraBullet(pos, direction, bulletStats, speed, color);
 		break;
 	default:
-		bullet = new Bullet(pos, direction, scale, speed, color, isPlayer);
+		bullet = new Bullet(pos, direction, bulletStats, speed, color, isPlayer);
 		break;
 	}
 

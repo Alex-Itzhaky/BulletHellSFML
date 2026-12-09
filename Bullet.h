@@ -3,68 +3,51 @@
 #include <iostream>
 #include "Collision.h"
 
-//class Entity;
-
-// class Entity
-//{
-// public:
-//	sf::Vector2f position;
-//	sf::Vector2f direction = {1.0f, 1.0f};
-//
-//	// TEMP
-//	sf::CircleShape shape{20.f};
-//
-//	Entity(sf::Vector2f pos)
-//	{
-//		position = pos;
-//		// Center the origin so the position matches the middle of the shape
-//		shape.setOrigin({20.f, 20.f});
-//		shape.setPosition(pos);
-//		shape.setFillColor(sf::Color::Cyan);
-//	}
-//
-//	sf::Vector2f getPosition() const { return shape.getPosition(); }
-// };
+struct BulletStats
+{
+	float speedBase = 500.f;
+	float speedMultiplier = 0.2f;
+	float scale = 10.0f;
+	int damage = 1;
+	int bounceMax = 4;
+	int bounceCount = 0;
+};
 
 class Bullet : public ICollidable
 {
 public:
 	virtual ~Bullet();
-	Bullet(sf::Vector2f pos, sf::Vector2f direction, float scale, float speed, sf::Color color = sf::Color::White, bool isPlayer = false);
+	Bullet(sf::Vector2f pos, sf::Vector2f direction, const BulletStats &bulletStats, float speed, sf::Color color, bool isPlayer);
 	void update(float dt);
-	void draw(sf::RenderWindow& window);
-	//void SetOwner(Entity *NewOwner);
+	void draw(sf::RenderWindow &window);
+	// void SetOwner(Entity *NewOwner);
 	void Bounce(sf::Vector2f normal);
 	bool IsBulletFromPlayer();
 	void SetPosition(sf::Vector2f pos);
 	bool IsAlive() const;
 	void KillBullet();
-	Collider* GetCollider() override;
+	Collider *GetCollider() override;
 	void HandleCollisions();
 	// sf::Vector2f getPosition() const { return shape.getPosition(); }
 
 protected:
 	bool isFromPlayer = false;
-	float speedBase;
 	float speedCurrent;
-	float speedMultiplier;
-	float scale;
-	int damage;
-	int bounceMax;
-	int bounceCount;
+	BulletStats _thisBullet;
 	bool isAlive;
 	sf::Color color = sf::Color::White;
 	sf::Vector2f _position;
 	sf::Vector2f _facingDir;
 
-	CircleCollider _col{scale, _position};
+	CircleCollider _col{_thisBullet.scale, _position};
 	sf::CircleShape shape;
 };
 
-class UltraBullet : public Bullet 
+class UltraBullet : public Bullet
 {
 public:
-	UltraBullet(sf::Vector2f pos, sf::Vector2f direction, float scale, float speed, sf::Color color)
-		: Bullet(pos, direction, scale, speed, color, true) {
+	UltraBullet(sf::Vector2f pos, sf::Vector2f direction, const BulletStats &bulletStats, float speed, sf::Color color)
+		: Bullet(pos, direction, bulletStats, speed, color, true)
+	{
 	}
 };

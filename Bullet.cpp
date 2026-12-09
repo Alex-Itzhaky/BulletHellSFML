@@ -16,22 +16,20 @@ namespace
 		return dir - 2.f * dir.dot(normal) * normal;
 	}
 
-	bool ShouldBounceOn(ICollidable* other)
+	bool ShouldBounceOn(ICollidable *other)
 	{
-		return dynamic_cast<Bullet*>(other) == nullptr
-			&& dynamic_cast<Player*>(other) == nullptr
-			&& dynamic_cast<Enemy*>(other) == nullptr;
+		return dynamic_cast<Bullet *>(other) == nullptr && dynamic_cast<Player *>(other) == nullptr && dynamic_cast<Enemy *>(other) == nullptr;
 	}
 
-	
 }
 
-Bullet::Bullet(sf::Vector2f pos, sf::Vector2f direction, float scale, float speed, sf::Color color, bool isPlayer)
-	: speedBase(speed), scale(scale), shape(scale), damage(1), bounceMax(4), bounceCount(0), color(color),
-	_facingDir(direction), _position(pos), isAlive(true), speedMultiplier(0.5f), speedCurrent(speed),
-	isFromPlayer(isPlayer), _col(scale, pos)
+Bullet::Bullet(sf::Vector2f pos, sf::Vector2f direction, const BulletStats &bulletStats, float speed, sf::Color color, bool isPlayer)
+	: speedCurrent(speed), _thisBullet(bulletStats), shape(bulletStats.scale), color(color),
+	  _facingDir(direction), _position(pos), isAlive(true),
+	  isFromPlayer(isPlayer), _col(bulletStats.scale, pos)
 {
-	shape.setRadius(scale);
+	_thisBullet.speedBase = speed;
+	shape.setRadius(bulletStats.scale);
 	shape.setOrigin(shape.getGeometricCenter());
 	shape.setFillColor(color);
 	shape.setPosition(_position);
@@ -44,19 +42,19 @@ Bullet::~Bullet()
 	CollisionManager::GetInstance().Unregister(this);
 }
 
-Collider* Bullet::GetCollider() { return &_col; }
+Collider *Bullet::GetCollider() { return &_col; }
 
 void Bullet::Bounce(sf::Vector2f normal)
 {
-	if (bounceCount >= bounceMax)
+	if (_thisBullet.bounceCount >= _thisBullet.bounceMax)
 	{
 		isAlive = false;
 		return;
 	}
 
 	_facingDir = Reflect(_facingDir, normal);
-	bounceCount++;
-	speedCurrent = speedBase * (1 + (speedMultiplier * bounceCount));
+	_thisBullet.bounceCount++;
+	speedCurrent = _thisBullet.speedBase * (1 + (_thisBullet.speedMultiplier * _thisBullet.bounceCount));
 }
 
 bool Bullet::IsBulletFromPlayer()
@@ -83,14 +81,14 @@ void Bullet::KillBullet()
 
 void Bullet::HandleCollisions()
 {
-	const bool isUltra = dynamic_cast<UltraBullet*>(this) != nullptr;
+	const bool isUltra = dynamic_cast<UltraBullet *>(this) != nullptr;
 
-	for (ICollidable* other : CollisionManager::GetInstance().GetCollisions(this))
+	for (ICollidable *other : CollisionManager::GetInstance().GetCollisions(this))
 	{
 		if (!isAlive)
 			return;
 
-		if (Shield* shield = dynamic_cast<Shield*>(other))
+		if (Shield *shield = dynamic_cast<Shield *>(other))
 		{
 			if (!isFromPlayer || shield->IsBroken())
 				continue;
@@ -135,23 +133,23 @@ void Bullet::update(float dt)
 	if (_position.x - r < 0.f)
 	{
 		_position.x = r;
-		Bounce({ 1.f, 0.f });
+		Bounce({1.f, 0.f});
 	} // LEFT
 	else if (_position.x + r > ScreenWidth)
 	{
 		_position.x = ScreenWidth - r;
-		Bounce({ -1.f, 0.f });
+		Bounce({-1.f, 0.f});
 	} // RIGHT
 
 	if (_position.y - r < 0.f)
 	{
 		_position.y = r;
-		Bounce({ 0.f, 1.f });
+		Bounce({0.f, 1.f});
 	} // UP
 	else if (_position.y + r > ScreenHeight)
 	{
 		_position.y = ScreenHeight - r;
-		Bounce({ 0.f, -1.f });
+		Bounce({0.f, -1.f});
 	} // DOWN
 
 	SetPosition(_position);
@@ -160,7 +158,7 @@ void Bullet::update(float dt)
 		HandleCollisions();
 }
 
-void Bullet::draw(sf::RenderWindow& window)
+void Bullet::draw(sf::RenderWindow &window)
 {
 	window.draw(shape);
 }

@@ -11,8 +11,6 @@ struct PlayerStats
 	float ScreenHeight = 720.f;
 
 	float FireInterval = 0.6f;
-	float BulletScale = 6.f;
-	float BulletSpeed = 500.f;
 	float UltraBallSpeedMultiplier = 4.f;
 	sf::Color BulletColor = sf::Color::Blue;
 };
@@ -20,10 +18,10 @@ struct PlayerStats
 class Player : public ICollidable
 {
 public:
-	Player(BulletManager& bullets, const PlayerStats& stats = PlayerStats());
+	Player(BulletManager &bullets, const PlayerStats &stats = PlayerStats());
 	~Player();
-	Player(const Player&) = delete;
-	Player& operator=(const Player&) = delete;
+	Player(const Player &) = delete;
+	Player &operator=(const Player &) = delete;
 
 	sf::ConvexShape shape;
 	sf::Vector2f position;
@@ -35,26 +33,27 @@ public:
 	CircleCollider _collider;
 
 	sf::Vector2f GetPosition();
-	Collider* GetCollider() override;
+	Collider *GetCollider() override;
 
 	bool IsAlive() const;
 	void Kill();
 
 	void movePlayer(float deltaTime);
-	void pointAtMouse(sf::RenderWindow& window);
+	void pointAtMouse(sf::RenderWindow &window);
 	void Update(float dt);
 	void HandleCollisions();
-	void drawPlayer(sf::ConvexShape shape, sf::RenderWindow& window);
+	void drawPlayer(sf::ConvexShape shape, sf::RenderWindow &window);
 
-	void drawDebugCollider(sf::RenderWindow& window);
+	void drawDebugCollider(sf::RenderWindow &window);
 
 private:
 	void ResolveShields();
 	void ClampToScreen();
 
 	PlayerStats _stats;
+	BulletStats _playerBullet;
 	Shoot _shoot;
-	sf::Vector2f _facingDir{ 1.f, 0.f };
+	sf::Vector2f _facingDir{1.f, 0.f};
 	bool _hasUltraBall = false;
 	bool _isAlive = true;
 };

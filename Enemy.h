@@ -21,12 +21,11 @@ struct EnemyStats
 	float ShotCooldown = 0.f; // Cooldown between bursts (s)
 	int BulletsPerBurst = 3;  // Number of bullets per burst
 
-	float BulletScale = 6.f;   // Bullet size/radius
-	float BulletSpeed = 300.f; // Bullet travel speed
-
 	float ShieldLengthFactor = 3.f; // Shield length multiplier (size * factor)
 	float ShieldThickness = 8.f;	// Shield thickness (px)
 	float ShieldGap = 10.f;			// Distance between enemy and shields (px)
+
+	BulletStats bulletStats;
 };
 
 class Enemy : public ICollidable
@@ -44,6 +43,7 @@ public:
 	void Die();
 	std::vector<Shield> &GetShields();
 	Collider *GetCollider() override;
+	BulletStats GetBulletStats();
 
 	void FaceTowards(sf::Vector2f target, float dt);
 
@@ -72,6 +72,7 @@ private:
 	RectangleCollider _collider;
 	sf::CircleShape _shape;
 	EnemyStats _stats;
+	BulletStats _enemyBulletStats;
 
 	BulletManager *_bulletManager = nullptr;
 	Player *_player = nullptr;

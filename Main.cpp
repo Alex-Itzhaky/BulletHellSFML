@@ -13,6 +13,7 @@ void GameDraw(BulletManager &bulletsEnemy, BulletManager &bulletsPlayer, Player 
 
 int main()
 {
+    std::srand(static_cast<unsigned int>(std::time(nullptr)));
     sf::RenderWindow window(sf::VideoMode({1280, 720}), "Game");
     window.setFramerateLimit(60);
     sf::Clock clock;
@@ -26,10 +27,10 @@ int main()
     EnemyManager::GetInstance().SetBulletManager(enemyBullets);
     EnemyManager::GetInstance().SetTarget(player);
 
-    WaveManager::GetInstance().CreateWave();
-    WaveManager::GetInstance().SpawnWave();
+     WaveManager::GetInstance().CreateWave();
+     WaveManager::GetInstance().SpawnWave();
     //EnemyManager::GetInstance()
-    //    .CreateEnemy(EnemyPreset::Boss3, {250.f, 250.f});
+    //    .CreateEnemy(EnemyPreset::SingleShooter02, {250.f, 250.f});
 
     while (window.isOpen())
     {

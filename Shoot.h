@@ -1,5 +1,5 @@
 #pragma once
-#include "bullet.h"
+#include "Bullet.h"
 #include "BulletType.h"
 
 class BulletManager;
@@ -7,21 +7,21 @@ class BulletManager;
 class Shoot
 {
 public:
-	Shoot(BulletManager& manager, BulletType bulletType, float bulletInterval, float cooldown, int bulletsPerBurst, bool isPlayer = false);
+	Shoot(BulletManager &manager, BulletType bulletType, float bulletInterval, float cooldown, int bulletsPerBurst, bool isPlayer = false);
 
 	bool Update(float dt);
 	bool StartBurst();
 	bool IsBursting() const;
-	void ShootBullet(sf::Vector2f pos, sf::Vector2f direction, float scale, float speed, sf::Color color, bool isPlayer);
+	void ShootBullet(sf::Vector2f pos, sf::Vector2f direction, const BulletStats &bulletStats, float speed, sf::Color color, bool isPlayer);
 
 	bool IsReady() const;
 	void SetBulletType(BulletType type);
 
 private:
-	BulletManager& _bulletManager;
+	BulletManager &_bulletManager;
 	BulletType _bulletType;
 	float _bulletInterval;
-	float _cooldown;      
+	float _cooldown;
 	int _bulletsPerBurst;
 	bool _isFromPlayer;
 
@@ -29,4 +29,3 @@ private:
 	float _intervalTimer = 0.f;
 	float _cooldownTimer = 0.f;
 };
-
