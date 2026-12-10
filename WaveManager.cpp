@@ -2,31 +2,26 @@
 
 void WaveManager::CreateWave()
 {
+	_isBossWave = IsBossWave();
 	int enemyCount = GetRandomEnemyCount();
-	if (IsBossWave())
-	{
-		CreateEnemyList(enemyCount - 1);
-		CreatePositionList(enemyCount - 1);
-	}
-	else 
-	{
-		CreateEnemyList(enemyCount);
-		CreatePositionList(enemyCount);
-	}
+	int mobCount = _isBossWave ? std::max(0, enemyCount - 1) : enemyCount;
 
-	UpdateWaveParams();
+	CreateEnemyList(mobCount);
+	CreatePositionList(mobCount);
 }
 
 void WaveManager::SpawnWave()
 {
-	if (IsBossWave())
+	if (_isBossWave)
 	{
 		EnemyManager::GetInstance().CreateEnemy(EnemyPreset::Boss3, GetRandomPosition());
 	}
-	for (int i = 0; i < _toSpawn.size(); i++)
+	for (size_t i = 0; i < _toSpawn.size(); i++)
 	{
 		EnemyManager::GetInstance().CreateEnemy(_toSpawn[i], _positions[i]);
 	}
+
+	UpdateWaveParams();
 }
 
 void WaveManager::SpawnTutorialWave()
@@ -38,9 +33,12 @@ void WaveManager::ResetWaveManager()
 {
 	_waveCount = 1;
 	_baseEnemyCount = 1;
+	_isBossWave = false;
+	_toSpawn.clear();
+	_positions.clear();
 }
 
-WaveManager& WaveManager::GetInstance()
+WaveManager &WaveManager::GetInstance()
 {
 	static WaveManager waveManager;
 	return waveManager;
@@ -49,56 +47,42 @@ WaveManager& WaveManager::GetInstance()
 int WaveManager::GetTotalWeight()
 {
 	int result = 0;
-	for (const auto& p : _weightValues)
+	for (const auto &p : _weightValues)
 	{
 		switch (p.first)
 		{
 		case EnemyPreset::SingleShooter02:
 			if (_waveCount < EnemySpawnData::SingleShooterWave)
-			{
 				continue;
-			}
 			break;
 		case EnemyPreset::Burster12:
 			if (_waveCount < EnemySpawnData::Burster)
-			{
 				continue;
-			}
 			break;
 		case EnemyPreset::Shielded4:
-			if (_waveCount < EnemySpawnData::SniperShield)
-			{
-				continue;
-			}
-			break;
 		case EnemyPreset::Sniper23:
 			if (_waveCount < EnemySpawnData::SniperShield)
-			{
 				continue;
-			}
 			break;
 		case EnemyPreset::TylerOneMachineGun12:
 			if (_waveCount < EnemySpawnData::MachineGun)
-			{
 				continue;
-			}
 			break;
 		case EnemyPreset::Dummy:
 			std::cout << "WARNING ! Pas de Dummy dans le WaveManager !" << '\n';
-			return result;
+			continue;
 		default:
 			continue;
-			break;
 		}
 
 		result += p.second;
 	}
+	return result;
 }
 
 bool WaveManager::IsBossWave()
 {
-	return _waveCount % _bossWaveCount == 0;
-
+	return _waveCount > 0 && (_waveCount % _bossWaveCount == 0);
 }
 
 int WaveManager::GetRandomEnemyCount()
@@ -125,7 +109,7 @@ int WaveManager::GetRandomEnemyCount()
 	default:
 		break;
 	}
-	
+
 	float random = (float)rand() / RAND_MAX;
 	if (random < chance)
 	{
@@ -150,24 +134,19 @@ EnemyPreset WaveManager::GetRandomEnemyPreset()
 		usables[EnemyPreset::TylerOneMachineGun12] = _weightValues[EnemyPreset::TylerOneMachineGun12];
 
 	int totalWeight = GetTotalWeight();
-	int random = rand() % (totalWeight + 1);
-	if (random <= usables[EnemyPreset::SingleShooter02])
-	{
+	if (totalWeight <= 0)
 		return EnemyPreset::SingleShooter02;
-	}
-	if (random <= usables[EnemyPreset::Burster12])
+
+	int random = rand() % totalWeight;
+	int cumulative = 0;
+	for (const auto &entry : usables)
 	{
-		return EnemyPreset::Burster12;
+		cumulative += entry.second;
+		if (random < cumulative)
+			return entry.first;
 	}
-	if (random <= usables[EnemyPreset::Sniper23])
-	{
-		return EnemyPreset::Sniper23;
-	}
-	if (random <= usables[EnemyPreset::Shielded4])
-	{
-		return EnemyPreset::Shielded4;
-	}
-	return EnemyPreset::TylerOneMachineGun12;
+
+	return EnemyPreset::SingleShooter02;
 }
 
 sf::Vector2f WaveManager::GetRandomPosition()
@@ -182,7 +161,7 @@ sf::Vector2f WaveManager::GetRandomPosition()
 	float xDiff = maxX - minX;
 	float yDiff = maxY - minY;
 
-	return { minX + (randomX * xDiff), minY + (randomY * yDiff) };
+	return {minX + (randomX * xDiff), minY + (randomY * yDiff)};
 }
 
 void WaveManager::UpdateWaveParams()
@@ -213,9 +192,3 @@ void WaveManager::CreateEnemyList(int count)
 		_toSpawn.push_back(GetRandomEnemyPreset());
 	}
 }
-
-
-
-
-
-

@@ -78,7 +78,7 @@ void GameDraw(BulletManager &bulletsEnemy, BulletManager &bulletsPlayer, Player 
     {
         GameLoop::GetInstance().DrawText(window);
         player.drawPlayer(player.shape, window);
-        player.drawDebugCollider(window);
+        // player.drawDebugCollider(window);
         EnemyManager::GetInstance().draw(window);
         bulletsEnemy.Draw(window);
         bulletsPlayer.Draw(window);

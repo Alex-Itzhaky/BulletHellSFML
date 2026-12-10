@@ -68,11 +68,11 @@ void Enemy::Draw(sf::RenderWindow &window)
 	for (Shield &shield : _shields)
 	{
 		shield.Draw(window);
-		shield.DrawDebugCollider(window);
+		// shield.DrawDebugCollider(window);
 	}
 
 	window.draw(_shape);
-	DrawDebugCollider(window);
+	// DrawDebugCollider(window);
 }
 
 void Enemy::Die()
@@ -150,7 +150,7 @@ void Enemy::SpawnShields(const std::vector<ShieldSide> &sides, float size)
 		if (std::find(sides.begin(), sides.end(), side) == sides.end())
 			continue;
 
-		_shields.push_back(Shield(side, _position, size, size * _stats.ShieldLengthFactor, _stats.ShieldThickness, _stats.ShieldGap));
+		_shields.push_back(Shield(side, _position, size, size * _stats.ShieldLengthFactor, _stats.ShieldThickness, _stats.ShieldGap, _stats.BouncyShields));
 	}
 }
 

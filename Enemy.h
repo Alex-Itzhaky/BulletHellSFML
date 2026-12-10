@@ -24,6 +24,7 @@ struct EnemyStats
 	float ShieldLengthFactor = 3.f; // Shield length multiplier (size * factor)
 	float ShieldThickness = 8.f;	// Shield thickness (px)
 	float ShieldGap = 10.f;			// Distance between enemy and shields (px)
+	bool BouncyShields = false;		// Whether shields bounce player bullets instead of destroying them
 
 	BulletStats bulletStats;
 };

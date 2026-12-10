@@ -45,6 +45,11 @@ Bullet::~Bullet()
 
 Collider *Bullet::GetCollider() { return &_col; }
 
+int Bullet::GetBounceCount()
+{
+	return _thisBullet.bounceCount;
+};
+
 void Bullet::Bounce(sf::Vector2f normal)
 {
 	if (_thisBullet.bounceCount >= _thisBullet.bounceMax)
@@ -56,6 +61,10 @@ void Bullet::Bounce(sf::Vector2f normal)
 	_facingDir = Reflect(_facingDir, normal);
 	_thisBullet.bounceCount++;
 	speedCurrent = _thisBullet.speedBase * (1 + (_thisBullet.speedMultiplier * _thisBullet.bounceCount));
+	if (_thisBullet.bounceCount == (_thisBullet.bounceMax - 0))
+	{
+		shape.setFillColor(sf::Color(200, 0, 0, 230));
+	}
 }
 
 bool Bullet::IsBulletFromPlayer()
@@ -84,6 +93,11 @@ void Bullet::HandleCollisions()
 {
 	const bool isUltra = dynamic_cast<UltraBullet *>(this) != nullptr;
 
+	// Change color for Ultra
+	if (isFromPlayer && _thisBullet.bounceCount >= 2)
+	{
+		shape.setFillColor(sf::Color::Yellow);
+	}
 	for (ICollidable *other : CollisionManager::GetInstance().GetCollisions(this))
 	{
 		if (!isAlive)
@@ -100,8 +114,11 @@ void Bullet::HandleCollisions()
 				continue;
 			}
 
-			KillBullet();
-			return;
+			if (!shield->IsBouncy())
+			{
+				KillBullet();
+				return;
+			}
 		}
 		else if (Enemy *enemy = dynamic_cast<Enemy *>(other))
 		{
@@ -178,9 +195,13 @@ void Bullet::draw(sf::RenderWindow &window)
 }
 
 UltraBullet::UltraBullet(sf::Vector2f pos, sf::Vector2f direction, const BulletStats &bulletStats, float speed, sf::Color color)
-	: Bullet(pos, direction, bulletStats, speed, color, true),
-	  trail(50, shape)
+	: Bullet(pos, direction, {}, speed, color, true),
+	  trail(50, shape, sf::Color::Yellow)
 {
+	_thisBullet.bounceMax = 10;
+	_thisBullet.scale *= 0.9f;
+	_thisBullet.speedBase *= 1.5f;
+	_thisBullet.speedMultiplier = 0.5f;
 	trail.Init();
 }
 

@@ -163,6 +163,15 @@ void Player::Update(float dt)
 	if (!_isAlive)
 		return;
 
+	if (_hasUltraBall)
+	{
+		shape.setFillColor(sf::Color::Yellow);
+	}
+	else
+	{
+		shape.setFillColor(_stats.BulletColor);
+	}
+
 	if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && _shoot.IsReady())
 		_shoot.StartBurst();
 
@@ -205,8 +214,11 @@ void Player::HandleCollisions()
 		if (dynamic_cast<UltraBullet *>(b))
 			continue;
 
-		b->KillBullet();
-		_hasUltraBall = true;
+		if ((*b).GetBounceCount() >= 2)
+		{
+			b->KillBullet();
+			_hasUltraBall = true;
+		}
 	}
 }
 

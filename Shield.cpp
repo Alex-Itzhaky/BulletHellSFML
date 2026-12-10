@@ -26,10 +26,11 @@ namespace
 }
 
 Shield::Shield(ShieldSide side, sf::Vector2f ownerCenter, float ownerRadius,
-	float length, float thickness, float gap) :
+	float length, float thickness, float gap, bool isBouncy) :
 	_collider(ownerCenter + SideDirection(side) * (ownerRadius + gap + thickness / 2.f),
 		IsHorizontal(side) ? length : thickness,
-		IsHorizontal(side) ? thickness : length)
+		IsHorizontal(side) ? thickness : length),
+	_isBouncy(isBouncy)
 {
 	sf::Vector2f size{ _collider.GetWidth(), _collider.GetHeight() };
 	_shape.setSize(size);
@@ -78,6 +79,11 @@ void Shield::Break()
 bool Shield::IsBroken() const
 {
 	return _isBroken;
+}
+
+bool Shield::IsBouncy() const
+{
+	return _isBouncy;
 }
 
 void Shield::Draw(sf::RenderWindow& window)

@@ -10,7 +10,7 @@ struct BulletStats
 	float speedMultiplier = 0.2f;
 	float scale = 10.0f;
 	int damage = 1;
-	int bounceMax = 4;
+	int bounceMax = 3;
 	int bounceCount = 0;
 };
 
@@ -28,6 +28,7 @@ public:
 	bool IsAlive() const;
 	virtual void KillBullet();
 	Collider *GetCollider() override;
+	int GetBounceCount();
 	void HandleCollisions();
 	// sf::Vector2f getPosition() const { return shape.getPosition(); }
 

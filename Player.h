@@ -10,7 +10,7 @@ struct PlayerStats
 	float ScreenWidth = 1280.f;
 	float ScreenHeight = 720.f;
 
-	float FireInterval = 0.6f;
+	float FireInterval = 1.f;
 	float UltraBallSpeedMultiplier = 4.f;
 	sf::Color BulletColor = sf::Color::Blue;
 };
@@ -27,7 +27,7 @@ public:
 	sf::Vector2f position;
 	sf::Vector2f velocity;
 
-	float speed = 400.f;
+	float speed = 280.f;
 	float acceleration = 3600.f;
 	float scale = 30.f;
 	CircleCollider _collider;

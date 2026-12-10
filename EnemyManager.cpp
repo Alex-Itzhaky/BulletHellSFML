@@ -58,18 +58,18 @@ EnemyStats EnemyManager::SetEnemyStats(EnemyPreset preset)
         stats.ShotCooldown = RandomNbBetween<float>(0.5f, 1.f);
         stats.bulletStats.scale = RandomNbBetween<float>(20.f, 30.f, true);
         stats.bulletStats.speedBase = RandomNbBetween<float>(175.f, 250.f, true);
-        stats.bulletStats.bounceMax = 8;
+        stats.bulletStats.bounceMax = 7;
         stats.bulletStats.speedMultiplier = 0.05f;
         break;
 
     case EnemyPreset::Burster12:
-        stats.bulletStats.speedBase *= RandomNbBetween<float>(0.7f, 0.85f);
+        stats.bulletStats.speedBase *= RandomNbBetween<float>(0.65f, 0.8f);
         stats.BulletsPerBurst = RandomNbBetween<int>(6, 8);
-        stats.bulletStats.scale *= RandomNbBetween<float>(0.75f, 0.9f);
-        stats.FireRate = RandomNbBetween<float>(0.08f, 0.14f);
-        stats.ShotCooldown = RandomNbBetween<float>(0.5f, 1.f);
-        stats.bulletStats.bounceMax = 3;
-        stats.bulletStats.speedMultiplier = 0;
+        stats.bulletStats.scale *= RandomNbBetween<float>(0.75f, 0.85f);
+        stats.FireRate = RandomNbBetween<float>(0.08f, 0.16f);
+        stats.ShotCooldown = RandomNbBetween<float>(0.8f, 1.4f);
+        stats.bulletStats.bounceMax = 2;
+        stats.bulletStats.speedMultiplier = -0.02f;
         break;
 
     case EnemyPreset::TylerOneMachineGun12:
@@ -83,7 +83,7 @@ EnemyStats EnemyManager::SetEnemyStats(EnemyPreset preset)
         break;
 
     case EnemyPreset::Sniper23:
-        stats.bulletStats.speedBase *= RandomNbBetween<float>(2.9f, 5.f);
+        stats.bulletStats.speedBase *= RandomNbBetween<float>(2.5f, 3.f);
         stats.BulletsPerBurst = 1;
         stats.ShotCooldown = RandomNbBetween<float>(1.7f, 2.6f);
         stats.bulletStats.bounceMax = 7;
@@ -92,22 +92,24 @@ EnemyStats EnemyManager::SetEnemyStats(EnemyPreset preset)
         break;
 
     case EnemyPreset::Shielded4:
-        stats.bulletStats.speedBase *= RandomNbBetween<float>(0.6f, 0.8f);
+        stats.bulletStats.speedBase *= RandomNbBetween<float>(0.5f, 0.67f);
         stats.bulletStats.speedMultiplier = 0.08f;
         stats.BulletsPerBurst = 10;
-        stats.FireRate = RandomNbBetween<float>(0.4f, 0.7f);
+        stats.bulletStats.bounceMax = 2;
+        stats.FireRate = RandomNbBetween<float>(0.6f, 0.9f);
         stats.ShotCooldown = RandomNbBetween<float>(2.5f, 3.7f);
         stats.bulletStats.scale *= RandomNbBetween<float>(0.8f, 0.9f);
         stats.ShieldGap *= 2;
         stats.ShieldThickness *= RandomNbBetween<float>(3.f, 4.f);
         stats.ShieldLengthFactor *= RandomNbBetween<float>(3.f, 4.f);
+        stats.BouncyShields = true;
         break;
 
     case EnemyPreset::Boss3:
-        stats.bulletStats.speedBase *= RandomNbBetween<float>(0.65f, 0.8f);
+        stats.bulletStats.speedBase *= RandomNbBetween<float>(0.45f, 0.6f);
         stats.bulletStats.speedMultiplier = 0.1f;
         stats.BulletsPerBurst = 65535;
-        stats.FireRate = RandomNbBetween<float>(1.f, 1.5f);
+        stats.FireRate = RandomNbBetween<float>(1.8f, 2.4f);
         stats.ShotCooldown = RandomNbBetween<float>(10.f, 15.f);
         stats.bulletStats.scale = RandomNbBetween<float>(50.f, 75.f, true);
         stats.ShieldThickness *= 5;
