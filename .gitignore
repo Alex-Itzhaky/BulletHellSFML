@@ -108,8 +108,9 @@ patch_coverage.cmake
 *.xcuserstate
 
 [Xx]64/
+[Dd]ebug/
+[Rr]elease/
 [Ee]xternal/
 [Bb]ulletHell/
 
-*.vcxproj
-*.vcxproj.*
+*.vcxproj.user
