@@ -164,9 +164,9 @@ void Bullet::draw(sf::RenderWindow &window)
 	window.draw(shape);
 }
 
-UltraBullet::UltraBullet(sf::Vector2f pos, sf::Vector2f direction, float scale, float speed, sf::Color color) : 
-	Bullet(pos, direction, scale, speed, color, true), 
-	trail(50, shape) 
+UltraBullet::UltraBullet(sf::Vector2f pos, sf::Vector2f direction, const BulletStats &bulletStats, float speed, sf::Color color)
+	: Bullet(pos, direction, bulletStats, speed, color, true),
+	  trail(50, shape)
 {
 	trail.Init();
 }
@@ -177,7 +177,7 @@ void UltraBullet::update(float dt)
 	trail.Update(dt);
 }
 
-void UltraBullet::draw(sf::RenderWindow& window)
+void UltraBullet::draw(sf::RenderWindow &window)
 {
 	Bullet::draw(window);
 	trail.Draw(window);

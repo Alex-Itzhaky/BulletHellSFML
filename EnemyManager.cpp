@@ -87,7 +87,7 @@ EnemyStats EnemyManager::SetEnemyStats(EnemyPreset preset)
         stats.BulletsPerBurst = 1;
         stats.ShotCooldown = RandomNbBetween<float>(1.7f, 2.6f);
         stats.bulletStats.bounceMax = 7;
-        stats.bulletStats.speedMultiplier = -0.15;
+        stats.bulletStats.speedMultiplier = -0.15f;
         stats.bulletStats.scale *= 0.75f;
         break;
 
