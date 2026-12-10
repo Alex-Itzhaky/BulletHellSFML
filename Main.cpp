@@ -8,12 +8,20 @@
 #include "CollisionManager.h"
 #include "WaveManager.h"
 
+#include <SFML/Audio.hpp>
+#include <filesystem>
+#include <vector>
+#include <cstdint>
+#include <cmath>
+#include "AudioManager.hpp"
+
 void HandleGame(BulletManager &bulletsEnemy, BulletManager &bulletsPlayer, Player &player, float deltaTime, sf::RenderWindow &window);
 void GameDraw(BulletManager &bulletsEnemy, BulletManager &bulletsPlayer, Player &player, sf::RenderWindow &window);
-
 int main()
 {
-    std::srand(static_cast<unsigned int>(std::time(nullptr)));
+    AudioManager::get().loadAllFromFolder("SFX");
+    AudioManager::get().play("bip");
+    std::srand(static_cast<unsigned int>(std::time(nullptr))); // Random
     sf::RenderWindow window(sf::VideoMode({1280, 720}), "Game");
     window.setFramerateLimit(60);
     sf::Clock clock;
@@ -27,10 +35,9 @@ int main()
     EnemyManager::GetInstance().SetBulletManager(enemyBullets);
     EnemyManager::GetInstance().SetTarget(player);
 
-     WaveManager::GetInstance().CreateWave();
-     WaveManager::GetInstance().SpawnWave();
-    //EnemyManager::GetInstance()
-    //    .CreateEnemy(EnemyPreset::SingleShooter02, {250.f, 250.f});
+    // WaveManager::GetInstance().CreateWave();
+    // WaveManager::GetInstance().SpawnWave();
+       EnemyManager::GetInstance().CreateEnemy(EnemyPreset::Boss3, {250.f, 250.f});
 
     while (window.isOpen())
     {
