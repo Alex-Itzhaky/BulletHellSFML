@@ -28,7 +28,6 @@ Enemy::Enemy(BulletManager &bm, const EnemyStats &stats, sf::Vector2f pos, float
 }
 Enemy::~Enemy()
 {
-
 	for (Shield &shield : _shields)
 		CollisionManager::GetInstance().Unregister(&shield);
 	CollisionManager::GetInstance().Unregister(this);
@@ -103,6 +102,7 @@ void Enemy::Die()
 		return;
 
 	_isAlive = false;
+	AudioManager::get().play("enemyDie");
 	for (Shield &shield : _shields)
 		shield.Break();
 

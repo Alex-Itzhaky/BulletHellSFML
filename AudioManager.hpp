@@ -1,6 +1,8 @@
 #pragma once
 #include <SFML/Audio.hpp>
+#include <array>
 #include <iostream>
+#include <random>
 #include <unordered_map>
 #include <string>
 
@@ -37,7 +39,12 @@ public:
             std::cerr << "AudioManager: file not found '" << name << "'\n";
             return;
         }
+        static constexpr std::array<float, 4> pitches = {0.9f, 0.95f, 1.05f, 1.1f};
+        static std::mt19937 rng{std::random_device{}()};
+        std::uniform_int_distribution<std::size_t> dist(0, pitches.size() - 1);
+
         m_sound.setBuffer(it->second);
+        m_sound.setPitch(pitches[dist(rng)]);
         m_sound.play();
     }
 

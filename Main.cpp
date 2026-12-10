@@ -22,7 +22,6 @@ void GameDraw(BulletManager &bulletsEnemy, BulletManager &bulletsPlayer, Player 
 int main()
 {
     AudioManager::get().loadAllFromFolder("SFX");
-    AudioManager::get().play("bip");
     std::srand(static_cast<unsigned int>(std::time(nullptr))); // Random
     sf::RenderWindow window(sf::VideoMode({1280, 720}), "Game");
     window.setFramerateLimit(60);
@@ -37,12 +36,10 @@ int main()
     EnemyManager::GetInstance().SetBulletManager(enemyBullets);
     EnemyManager::GetInstance().SetTarget(player);
 
-    //EnemyManager::GetInstance()
-    //    .CreateEnemy(EnemyPreset::Boss3, {250.f, 250.f});
+    // EnemyManager::GetInstance()
+    //     .CreateEnemy(EnemyPreset::Boss3, {250.f, 250.f});
 
     GameLoop::GetInstance().Intro(window);
-
-
 
     while (window.isOpen())
     {

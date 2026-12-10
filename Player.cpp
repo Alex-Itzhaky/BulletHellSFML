@@ -58,6 +58,7 @@ void Player::Kill()
 
 	_isAlive = false;
 	velocity = {0.f, 0.f};
+	AudioManager::get().play("playerDie");
 	CollisionManager::GetInstance().Unregister(this);
 	std::cout << "Le joueur est mort" << '\n';
 

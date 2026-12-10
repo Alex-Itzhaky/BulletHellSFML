@@ -1,6 +1,7 @@
 #pragma once
 #include "Bullet.h"
 #include "BulletType.h"
+#include "AudioManager.hpp"
 
 class BulletManager;
 

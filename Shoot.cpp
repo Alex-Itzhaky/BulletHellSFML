@@ -66,6 +66,7 @@ void Shoot::ShootBullet(sf::Vector2f pos, sf::Vector2f direction, const BulletSt
 		bullet = new Bullet(pos, direction, bulletStats, speed, color, isPlayer);
 		break;
 	}
-
+	if (isPlayer)
+		AudioManager::get().play("shoot");
 	_bulletManager.AddBullet(bullet);
 }
