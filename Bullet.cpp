@@ -103,6 +103,12 @@ void Bullet::HandleCollisions()
 			KillBullet();
 			return;
 		}
+		else if (Enemy *enemy = dynamic_cast<Enemy *>(other))
+		{
+			if (isFromPlayer && enemy->IsAlive())
+				enemy->Die();
+			continue;
+		}
 		else if (isUltra || !ShouldBounceOn(other))
 		{
 			continue;
@@ -126,37 +132,44 @@ void Bullet::update(float dt)
 	if (!isAlive)
 		return;
 
-	_position += speedCurrent * _facingDir * dt;
-
 	float r = shape.getRadius();
+	float totalDist = speedCurrent * dt;
+	float stepSize = std::max(1.f, r * 0.5f);
+	int steps = std::max(1, static_cast<int>(std::ceil(totalDist / stepSize)));
+	float subDt = dt / static_cast<float>(steps);
 
-	// Bords de l'écran
-	if (_position.x - r < 0.f)
+	for (int i = 0; i < steps && isAlive; ++i)
 	{
-		_position.x = r;
-		Bounce({1.f, 0.f});
-	} // LEFT
-	else if (_position.x + r > ScreenWidth)
-	{
-		_position.x = ScreenWidth - r;
-		Bounce({-1.f, 0.f});
-	} // RIGHT
+		_position += speedCurrent * _facingDir * subDt;
 
-	if (_position.y - r < 0.f)
-	{
-		_position.y = r;
-		Bounce({0.f, 1.f});
-	} // UP
-	else if (_position.y + r > ScreenHeight)
-	{
-		_position.y = ScreenHeight - r;
-		Bounce({0.f, -1.f});
-	} // DOWN
+		// Bords de l'écran
+		if (_position.x - r < 0.f)
+		{
+			_position.x = r;
+			Bounce({1.f, 0.f});
+		} // LEFT
+		else if (_position.x + r > ScreenWidth)
+		{
+			_position.x = ScreenWidth - r;
+			Bounce({-1.f, 0.f});
+		} // RIGHT
 
-	SetPosition(_position);
+		if (_position.y - r < 0.f)
+		{
+			_position.y = r;
+			Bounce({0.f, 1.f});
+		} // UP
+		else if (_position.y + r > ScreenHeight)
+		{
+			_position.y = ScreenHeight - r;
+			Bounce({0.f, -1.f});
+		} // DOWN
 
-	if (isAlive)
-		HandleCollisions();
+		SetPosition(_position);
+
+		if (isAlive)
+			HandleCollisions();
+	}
 }
 
 void Bullet::draw(sf::RenderWindow &window)

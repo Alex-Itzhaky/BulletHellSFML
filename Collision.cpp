@@ -62,15 +62,9 @@ bool RectangleCollider::IsColliding(Collider* collider)
 		return (aMinX <= bMaxX && aMaxX >= bMinX) &&
 			(aMinY <= bMaxY && aMaxY >= bMinY);
 	}
-	else if (dynamic_cast<CircleCollider*>(collider) != nullptr)
+	else if (CircleCollider* circle = dynamic_cast<CircleCollider*>(collider))
 	{
-		float nearestX = std::max(this->GetOrigin().x, std::min(collider->GetOrigin().x, this->GetOrigin().x + this->GetWidth()));
-		float nearestY = std::max(this->GetOrigin().y, std::min(collider->GetOrigin().y, this->GetOrigin().y + this->GetHeight()));
-
-		float deltaX = collider->GetOrigin().x - nearestX;
-		float deltaY = collider->GetOrigin().y - nearestY;
-
-		return (deltaX * deltaX + deltaY * deltaY) < dynamic_cast<CircleCollider*>(collider)->GetRadius() * dynamic_cast<CircleCollider*>(collider)->GetRadius();
+		return circle->IsColliding(this);
 	}
 	return false;
 }
