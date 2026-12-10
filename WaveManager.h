@@ -22,6 +22,7 @@ public:
 	void CreateWave();
 	void SpawnWave();
 	void SpawnTutorialWave();
+	void ResetWaveManager();
 	static WaveManager& GetInstance();
 private:
 	std::vector<EnemyPreset> _toSpawn;

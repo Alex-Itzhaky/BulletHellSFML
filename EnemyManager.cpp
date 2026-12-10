@@ -1,8 +1,10 @@
 #include "EnemyManager.h"
+#include "GameLoop.h"
 #include <algorithm>
 #include <cstdlib>
 #include <cmath>
 #include <type_traits>
+#include <iostream>
 
 std::vector<Enemy *> EnemyManager::GetEnemyList()
 {
@@ -17,6 +19,10 @@ void EnemyManager::AddEnemyToList(Enemy *target)
 void EnemyManager::RemoveEnemyToList(Enemy *target)
 {
     enemyList.erase(std::remove(enemyList.begin(), enemyList.end(), target), enemyList.end());
+    if (CheckEnemyLeft())
+    {
+        GameLoop::GetInstance().WaveTransition();
+    }
 }
 
 template <typename T = float>
@@ -229,6 +235,7 @@ void EnemyManager::SetBulletManager(BulletManager &bullets)
 
 bool EnemyManager::CheckEnemyLeft()
 {
+    std::cout << enemyList.size();
     return enemyList.empty();
 }
 

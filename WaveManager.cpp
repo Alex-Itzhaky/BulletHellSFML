@@ -3,15 +3,26 @@
 void WaveManager::CreateWave()
 {
 	int enemyCount = GetRandomEnemyCount();
-
-	CreateEnemyList(enemyCount);
-	CreatePositionList(enemyCount);
+	if (IsBossWave())
+	{
+		CreateEnemyList(enemyCount - 1);
+		CreatePositionList(enemyCount - 1);
+	}
+	else 
+	{
+		CreateEnemyList(enemyCount);
+		CreatePositionList(enemyCount);
+	}
 
 	UpdateWaveParams();
 }
 
 void WaveManager::SpawnWave()
 {
+	if (IsBossWave())
+	{
+		EnemyManager::GetInstance().CreateEnemy(EnemyPreset::Boss3, GetRandomPosition());
+	}
 	for (int i = 0; i < _toSpawn.size(); i++)
 	{
 		EnemyManager::GetInstance().CreateEnemy(_toSpawn[i], _positions[i]);
@@ -21,6 +32,12 @@ void WaveManager::SpawnWave()
 void WaveManager::SpawnTutorialWave()
 {
 	EnemyManager::GetInstance().CreateEnemy(EnemyPreset::Dummy, GetRandomPosition());
+}
+
+void WaveManager::ResetWaveManager()
+{
+	_waveCount = 1;
+	_baseEnemyCount = 1;
 }
 
 WaveManager& WaveManager::GetInstance()

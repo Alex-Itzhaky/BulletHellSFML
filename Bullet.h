@@ -17,16 +17,16 @@ class Bullet : public ICollidable
 {
 public:
 	virtual ~Bullet();
-	Bullet(sf::Vector2f pos, sf::Vector2f direction, const BulletStats &bulletStats, float speed, sf::Color color, bool isPlayer);
-	void update(float dt);
-	void draw(sf::RenderWindow &window);
-	// void SetOwner(Entity *NewOwner);
+	Bullet(sf::Vector2f pos, sf::Vector2f direction, float scale, float speed, sf::Color color = sf::Color::White, bool isPlayer = false);
+	virtual void update(float dt);
+	virtual void draw(sf::RenderWindow& window);
+	//void SetOwner(Entity *NewOwner);
 	void Bounce(sf::Vector2f normal);
 	bool IsBulletFromPlayer();
 	void SetPosition(sf::Vector2f pos);
 	bool IsAlive() const;
-	void KillBullet();
-	Collider *GetCollider() override;
+	virtual void KillBullet();
+	Collider* GetCollider() override;
 	void HandleCollisions();
 	// sf::Vector2f getPosition() const { return shape.getPosition(); }
 
@@ -46,8 +46,11 @@ protected:
 class UltraBullet : public Bullet
 {
 public:
-	UltraBullet(sf::Vector2f pos, sf::Vector2f direction, const BulletStats &bulletStats, float speed, sf::Color color)
-		: Bullet(pos, direction, bulletStats, speed, color, true)
-	{
-	}
+	UltraBullet(sf::Vector2f pos, sf::Vector2f direction, float scale, float speed, sf::Color color);
+
+	void update(float dt) override;
+	void draw(sf::RenderWindow& window) override;
+	void KillBullet() override;
+private:
+	TrailRenderer trail;
 };

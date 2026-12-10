@@ -37,7 +37,7 @@ public:
 
 	bool IsAlive() const;
 	void Kill();
-
+	void ResetPlayer();
 	void movePlayer(float deltaTime);
 	void pointAtMouse(sf::RenderWindow &window);
 	void Update(float dt);
