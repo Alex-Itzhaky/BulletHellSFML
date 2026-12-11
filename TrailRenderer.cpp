@@ -11,8 +11,6 @@ void TrailRenderer::Init()
 	sf::Color color = _baseObject.getFillColor();
 	for (int i = 0; i < _pointCount; i++)
 	{
-		
-		//std::cout << static_cast<int>(color.a) << '\n';
 		sf::CircleShape shape(_baseObject.getRadius());
 		shape.setFillColor(_color);
 		shape.setPosition({-10000, -10000});

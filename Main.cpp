@@ -35,11 +35,10 @@ int main()
     PlayerStats playerStats;
     Player player(playerBullets, playerStats);
 
+    WaveManager::GetInstance().InitTarget(&player);
+
     EnemyManager::GetInstance().SetBulletManager(enemyBullets);
     EnemyManager::GetInstance().SetTarget(player);
-
-    // EnemyManager::GetInstance()
-    //     .CreateEnemy(EnemyPreset::Boss3, {250.f, 250.f});
 
     GameLoop::GetInstance().Intro(window);
     AudioManager::get().playMusic("Music/theme.ogg");
@@ -55,7 +54,6 @@ int main()
             {
                 player.ResetPlayer();
                 WaveManager::GetInstance().ResetWaveManager();
-                // GameLoop::GetInstance().gameState = GameState::Start;
                 TimeManager::GetInstance().AdjustTimeScale(1.f);
                 EnemyManager::GetInstance().Reset();
                 enemyBullets.Reset();

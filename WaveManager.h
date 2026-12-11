@@ -16,13 +16,13 @@ struct EnemySpawnData
 class WaveManager
 {
 public:
-	// firerate, bursts, cooldown, shields -> définis dans enemyManager
-	// Je décide du point de spawn et preset d'ennemi
+	void InitTarget(Player* target);
 	void CreateWave();
 	void SpawnWave();
 	void SpawnTutorialWave();
 	void ResetWaveManager();
 	static WaveManager &GetInstance();
+	void DrawDebug(sf::RenderWindow& window);
 
 private:
 	std::vector<EnemyPreset> _toSpawn;
@@ -31,6 +31,8 @@ private:
 	int _baseEnemyCount = 1;
 	int _bossWaveCount = 5;
 	bool _isBossWave = false;
+	Player* _target;
+	float marginToPlayer = 120.f;
 
 	float _margin = 500.f;
 	sf::Vector2f _spawnArea = {1280.f - _margin, 720.f - _margin};

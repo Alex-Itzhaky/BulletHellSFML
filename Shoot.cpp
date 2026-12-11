@@ -1,12 +1,13 @@
 #include "Shoot.h"
 #include "BulletManager.h"
 
-Shoot::Shoot(BulletManager &manager, BulletType bulletType, float bulletInterval, float cooldown, int bulletsPerBurst, bool isPlayer) : _bulletType(bulletType),
-																																		_bulletInterval(bulletInterval),
-																																		_cooldown(cooldown),
-																																		_bulletsPerBurst(bulletsPerBurst),
-																																		_isFromPlayer(isPlayer),
-																																		_bulletManager(manager)
+Shoot::Shoot(BulletManager& manager, BulletType bulletType, float bulletInterval, float cooldown, int bulletsPerBurst, bool isPlayer) :
+_bulletType(bulletType),
+_bulletInterval(bulletInterval),																																
+_cooldown(cooldown),																										
+_bulletsPerBurst(bulletsPerBurst),																													
+_isFromPlayer(isPlayer),																		
+_bulletManager(manager)
 {
 }
 

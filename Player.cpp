@@ -197,13 +197,6 @@ void Player::HandleCollisions()
 
 	CollisionManager &collisions = CollisionManager::GetInstance();
 
-	// Toucher un ennemi tue le joueur
-	if (!collisions.GetCollisionsOfType<Enemy>(this).empty())
-	{
-		//Kill();
-		return;
-	}
-
 	for (Bullet *b : collisions.GetCollisionsOfType<Bullet>(this))
 	{
 		if (!b->IsBulletFromPlayer())

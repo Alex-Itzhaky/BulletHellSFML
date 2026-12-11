@@ -22,7 +22,6 @@ public:
 	Bullet(sf::Vector2f pos, sf::Vector2f direction, const BulletStats &bulletStats, float speed, sf::Color color, bool isPlayer = false);
 	virtual void update(float dt, sf::RenderWindow &window);
 	virtual void draw(sf::RenderWindow &window);
-	// void SetOwner(Entity *NewOwner);
 	void Bounce(sf::Vector2f normal);
 	void MoveWindow(sf::RenderWindow &window, sf::Vector2i newPos);
 	bool IsBulletFromPlayer();
@@ -33,8 +32,6 @@ public:
 	int GetBounceCount();
 	bool GetIsUltraBullet();
 	void HandleCollisions();
-	// sf::Vector2f getPosition() const { return shape.getPosition(); }
-
 protected:
 	bool isFromPlayer = false;
 	float speedCurrent;

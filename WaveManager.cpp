@@ -1,4 +1,11 @@
 #include "WaveManager.h"
+#include "CollisionManager.h"
+#include "Player.h"
+
+void WaveManager::InitTarget(Player* target)
+{
+	_target = target;
+}
 
 void WaveManager::CreateWave()
 {
@@ -162,7 +169,22 @@ sf::Vector2f WaveManager::GetRandomPosition()
 	float xDiff = maxX - minX;
 	float yDiff = maxY - minY;
 
-	return {minX + (randomX * xDiff), minY + (randomY * yDiff)};
+	sf::Vector2f playerPos = _target->GetPosition();
+	sf::Vector2f enemyPos = { minX + (randomX * xDiff), minY + (randomY * yDiff) };
+
+	float margin = 60.f;
+
+	while (std::sqrt(((playerPos.x - enemyPos.x) * (playerPos.x - enemyPos.x)) + ((playerPos.y - enemyPos.y) * (playerPos.y - enemyPos.y))) <= margin)
+	{
+		randomX = (float)rand() / (float)RAND_MAX;
+		randomY = (float)rand() / (float)RAND_MAX;
+		xDiff = maxX - minX;
+		yDiff = maxY - minY;
+
+		enemyPos = { minX + (randomX * xDiff), minY + (randomY * yDiff) };
+	}
+
+	return enemyPos;
 }
 
 void WaveManager::UpdateWaveParams()
@@ -192,4 +214,14 @@ void WaveManager::CreateEnemyList(int count)
 	{
 		_toSpawn.push_back(GetRandomEnemyPreset());
 	}
+}
+
+void WaveManager::DrawDebug(sf::RenderWindow& window)
+{
+	sf::CircleShape shape(_margin);
+	shape.setFillColor(sf::Color::Transparent);
+	shape.setOutlineThickness(2.f);
+	shape.setOutlineColor(sf::Color::Green);
+	shape.setOrigin(_target->GetPosition());
+	shape.setPosition(_target->GetPosition());
 }

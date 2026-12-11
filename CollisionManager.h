@@ -27,6 +27,20 @@ public:
 		return result;
 	}
 
+	template<typename T>
+	std::list<T*> GetCollidablesOfAnyType()
+	{
+		std::list<T*> result;
+		for (ICollidable* other : _collidersRegistry)
+		{
+			if (T* typed = dynamic_cast<T*>(other))
+			{
+				result.push_back(typed);
+			}
+		}
+		return result;
+	}
+
 	static CollisionManager& GetInstance();
 };
 

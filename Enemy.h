@@ -16,15 +16,15 @@ enum class EnemyState
 
 struct EnemyStats
 {
-	float TurnSpeed = 90.f;	  // Rotation speed toward target (deg/s)
-	float FireRate = 0.15f;	  // Delay between bullets in a burst (s)
-	float ShotCooldown = 0.f; // Cooldown between bursts (s)
-	int BulletsPerBurst = 3;  // Number of bullets per burst
+	float TurnSpeed = 90.f;	  
+	float FireRate = 0.15f;	  
+	float ShotCooldown = 0.f; 
+	int BulletsPerBurst = 3;  
 
-	float ShieldLengthFactor = 3.f; // Shield length multiplier (size * factor)
-	float ShieldThickness = 8.f;	// Shield thickness (px)
-	float ShieldGap = 10.f;			// Distance between enemy and shields (px)
-	bool BouncyShields = true;		// Whether shields bounce player bullets instead of destroying them
+	float ShieldLengthFactor = 3.f; 
+	float ShieldThickness = 8.f;	
+	float ShieldGap = 10.f;			
+	bool BouncyShields = true;		
 
 	BulletStats bulletStats;
 };
