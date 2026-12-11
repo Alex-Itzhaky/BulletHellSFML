@@ -200,7 +200,7 @@ void Player::HandleCollisions()
 	// Toucher un ennemi tue le joueur
 	if (!collisions.GetCollisionsOfType<Enemy>(this).empty())
 	{
-		Kill();
+		//Kill();
 		return;
 	}
 
