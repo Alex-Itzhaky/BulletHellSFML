@@ -6,14 +6,14 @@
 class BulletManager
 {
 private:
-	std::list<Bullet*> _bulletRegistry;
+	std::list<Bullet *> _bulletRegistry;
+
 public:
 	BulletManager() = default;
 	~BulletManager();
-	void AddBullet(Bullet* bullet);
+	void AddBullet(Bullet *bullet);
 	void DestroyDeadBullets();
-	void Update(float dt);
-	void Draw(sf::RenderWindow& window);
+	void Update(float dt, sf::RenderWindow &window);
+	void Draw(sf::RenderWindow &window);
 	void Reset();
 };
-
