@@ -71,7 +71,7 @@ int WaveManager::GetTotalWeight()
 			if (_waveCount < EnemySpawnData::SniperShield)
 				continue;
 			break;
-		case EnemyPreset::TylerOneMachineGun12:
+		case EnemyPreset::TylerOneMachineGun23:
 			if (_waveCount < EnemySpawnData::MachineGun)
 				continue;
 			break;
@@ -139,7 +139,7 @@ EnemyPreset WaveManager::GetRandomEnemyPreset()
 	if (_waveCount >= EnemySpawnData::SniperShield)
 		usables[EnemyPreset::Shielded4] = _weightValues[EnemyPreset::Shielded4];
 	if (_waveCount >= EnemySpawnData::MachineGun)
-		usables[EnemyPreset::TylerOneMachineGun12] = _weightValues[EnemyPreset::TylerOneMachineGun12];
+		usables[EnemyPreset::TylerOneMachineGun23] = _weightValues[EnemyPreset::TylerOneMachineGun23];
 
 	int totalWeight = GetTotalWeight();
 	if (totalWeight <= 0)

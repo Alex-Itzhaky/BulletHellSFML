@@ -9,7 +9,7 @@ enum class EnemyPreset
     Dummy,
     SingleShooter02,
     Burster12,
-    TylerOneMachineGun12,
+    TylerOneMachineGun23,
     Sniper23,
     Shielded4,
     Boss3

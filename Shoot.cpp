@@ -64,7 +64,7 @@ void Shoot::ShootBullet(sf::Vector2f pos, sf::Vector2f direction, const BulletSt
 		bullet = new UltraBullet(pos, direction, bulletStats, speed, sf::Color::Yellow);
 		break;
 	default:
-		sf::Color color = isPlayer ? sf::Color::Blue : sf::Color::Red;
+		sf::Color color = isPlayer ? sf::Color::Cyan : sf::Color::Red;
 		bullet = new Bullet(pos, direction, bulletStats, speed, color, isPlayer);
 		break;
 	}
