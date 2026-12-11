@@ -41,7 +41,7 @@ int main()
     //     .CreateEnemy(EnemyPreset::Boss3, {250.f, 250.f});
 
     GameLoop::GetInstance().Intro(window);
-    AudioManager::get().playMusic("Music/theme.wav");
+    AudioManager::get().playMusic("Music/theme.ogg");
     while (window.isOpen())
     {
         float deltaTime = clock.restart().asSeconds() * TimeManager::GetInstance().timeScale;

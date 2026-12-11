@@ -18,7 +18,7 @@ void GameLoop::Intro(sf::RenderWindow& window)
 {
 	waveCount = 0;
 	gameState = GameState::Start;
-	AudioManager::get().playMusic("Music/theme.wav");
+	AudioManager::get().playMusic("Music/theme.ogg");
 
 	introText.setCharacterSize(50);
 	introText.setPosition(window.getView().getCenter() - sf::Vector2f(200, 100));
