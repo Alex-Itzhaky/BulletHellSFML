@@ -38,8 +38,8 @@ int main()
     EnemyManager::GetInstance().SetBulletManager(enemyBullets);
     EnemyManager::GetInstance().SetTarget(player);
 
-    // EnemyManager::GetInstance()
-    //     .CreateEnemy(EnemyPreset::Boss3, {250.f, 250.f});
+    //EnemyManager::GetInstance()
+    //    .CreateEnemy(EnemyPreset::TylerOneMachineGun23, {250.f, 250.f});
 
     GameLoop::GetInstance().Intro(window);
     AudioManager::get().playMusic("Music/theme.ogg");

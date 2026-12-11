@@ -2,6 +2,7 @@
 #include <SFML/Graphics.hpp>
 #include "Collision.h"
 #include "Shoot.h"
+#include "ScreenFlash.h"
 
 class BulletManager;
 
@@ -12,7 +13,7 @@ struct PlayerStats
 
 	float FireInterval = 1.f;
 	float UltraBallBaseSpeedMultiplier = 4.f;
-	sf::Color BulletColor = sf::Color::Blue;
+	sf::Color BulletColor = sf::Color::Cyan;
 };
 
 class Player : public ICollidable

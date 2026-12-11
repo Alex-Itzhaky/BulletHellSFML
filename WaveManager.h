@@ -39,7 +39,7 @@ private:
 	std::map<EnemyPreset, int> _weightValues = {
 		{EnemyPreset::SingleShooter02, 100},
 		{EnemyPreset::Burster12, 80},
-		{EnemyPreset::TylerOneMachineGun12, 60},
+		{EnemyPreset::TylerOneMachineGun23, 60},
 		{EnemyPreset::Sniper23, 70},
 		{EnemyPreset::Shielded4, 70}};
 

@@ -21,7 +21,7 @@ Player::Player(BulletManager &bullets, const PlayerStats &stats)
 	shape.setPoint(2, sf::Vector2f(-scale * 0.5f, -scale * 0.8f));
 
 	shape.setOrigin(shape.getGeometricCenter());
-	shape.setFillColor(sf::Color::Blue);
+	shape.setFillColor(sf::Color::Cyan);
 
 	position = sf::Vector2f(300, 400);
 	velocity = {0, 0};
@@ -56,6 +56,10 @@ void Player::Kill()
 	if (!_isAlive)
 		return;
 
+	// DIE FLASH
+	ScreenFlash::Init();
+	ScreenFlash::FlashStart(0.5f, sf::Color(140, 0, 0));
+
 	_isAlive = false;
 	velocity = {0.f, 0.f};
 	AudioManager::get().play("playerDie");
@@ -69,7 +73,7 @@ void Player::ResetPlayer()
 {
 	_isAlive = true;
 	_hasUltraBall = false;
-	shape.setFillColor(sf::Color::Blue);
+	shape.setFillColor(sf::Color::Cyan);
 	CollisionManager::GetInstance().Register(this);
 }
 
@@ -162,6 +166,8 @@ void Player::pointAtMouse(sf::RenderWindow &window)
 
 void Player::Update(float dt)
 {
+	ScreenFlash::Update(dt);
+
 	if (!_isAlive)
 		return;
 
@@ -200,7 +206,7 @@ void Player::HandleCollisions()
 	// Toucher un ennemi tue le joueur
 	if (!collisions.GetCollisionsOfType<Enemy>(this).empty())
 	{
-		//Kill();
+		// Kill();
 		return;
 	}
 
@@ -225,6 +231,8 @@ void Player::HandleCollisions()
 
 void Player::drawPlayer(sf::ConvexShape shape, sf::RenderWindow &window)
 {
+	ScreenFlash::Draw(window);
+
 	if (!_isAlive)
 		return;
 
