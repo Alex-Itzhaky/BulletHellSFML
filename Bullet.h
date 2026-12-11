@@ -6,7 +6,7 @@
 
 struct BulletStats
 {
-	float speedBase = 500.f;
+	float speedBase = 300.f;
 	float speedMultiplier = 0.2f;
 	float scale = 10.0f;
 	int damage = 1;
