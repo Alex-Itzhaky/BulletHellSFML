@@ -32,9 +32,9 @@ private:
 	int _bossWaveCount = 5;
 	bool _isBossWave = false;
 
-	float _margin = 200.f;
+	float _margin = 500.f;
 	sf::Vector2f _spawnArea = {1280.f - _margin, 720.f - _margin};
-	sf::Vector2f _spawnOrigin = {(1280.f - _margin) / 2.f, (720.f - _margin) / 2.f};
+	sf::Vector2f _spawnOrigin = {(1280.f) / 2.f, (720.f) / 2.f};
 
 	std::map<EnemyPreset, int> _weightValues = {
 		{EnemyPreset::SingleShooter02, 100},

@@ -18,11 +18,6 @@ void TrailRenderer::Init()
 		shape.setPosition({-10000, -10000});
 		_shapes.push_back(shape);
 	}
-
-	for (const auto &s : _shapes)
-	{
-		// std::cout << "Alpha: " << s.getFillColor().a << '\n';
-	}
 }
 
 void TrailRenderer::Update(float dt)

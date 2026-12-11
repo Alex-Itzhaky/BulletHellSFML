@@ -53,16 +53,17 @@ void Shoot::SetBulletType(BulletType type)
 	_bulletType = type;
 }
 
-void Shoot::ShootBullet(sf::Vector2f pos, sf::Vector2f direction, const BulletStats &bulletStats, float speed, sf::Color color, bool isPlayer)
+void Shoot::ShootBullet(sf::Vector2f pos, sf::Vector2f direction, const BulletStats &bulletStats, float speed, bool isPlayer)
 {
 	Bullet *bullet = nullptr;
 
 	switch (_bulletType)
 	{
 	case BulletType::Ultraball:
-		bullet = new UltraBullet(pos, direction, bulletStats, speed, color);
+		bullet = new UltraBullet(pos, direction, bulletStats, speed, sf::Color::Yellow);
 		break;
 	default:
+		sf::Color color = isPlayer ? sf::Color::Blue : sf::Color::Red;
 		bullet = new Bullet(pos, direction, bulletStats, speed, color, isPlayer);
 		break;
 	}

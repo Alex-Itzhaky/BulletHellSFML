@@ -13,7 +13,7 @@ public:
 	bool Update(float dt);
 	bool StartBurst();
 	bool IsBursting() const;
-	void ShootBullet(sf::Vector2f pos, sf::Vector2f direction, const BulletStats &bulletStats, float speed, sf::Color color, bool isPlayer);
+	void ShootBullet(sf::Vector2f pos, sf::Vector2f direction, const BulletStats &bulletStats, float speed, bool isPlayer);
 
 	bool IsReady() const;
 	void SetBulletType(BulletType type);

@@ -18,6 +18,7 @@ void GameLoop::Intro(sf::RenderWindow &window)
 {
 	waveCount = 0;
 	gameState = GameState::Start;
+	AudioManager::get().playMusic("Music/theme.ogg");
 
 	introText.setCharacterSize(50);
 	introText.setPosition(window.getView().getCenter() - sf::Vector2f(200, 100));
@@ -54,6 +55,7 @@ void GameLoop::GameOver()
 	deathText.setString("Game Over, you reached wave " + std::to_string(waveCount));
 	restartText.setString("Press R to restart");
 	TimeManager::GetInstance().AdjustTimeScale(0.35f);
+	AudioManager::get().stopMusic();
 }
 
 void GameLoop::DrawText(sf::RenderWindow &window)

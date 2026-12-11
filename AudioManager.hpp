@@ -45,9 +45,8 @@ public:
         static std::mt19937 rng{std::random_device{}()};
         std::uniform_int_distribution<std::size_t> dist(0, pitches.size() - 1);
 
-        m_activeSounds.remove_if([](const sf::Sound &s) {
-            return s.getStatus() == sf::Sound::Status::Stopped;
-        });
+        m_activeSounds.remove_if([](const sf::Sound &s)
+                                 { return s.getStatus() == sf::Sound::Status::Stopped; });
 
         constexpr std::size_t maxConcurrentSounds = 64;
         if (m_activeSounds.size() >= maxConcurrentSounds)
@@ -58,11 +57,16 @@ public:
         sound.play();
     }
 
-    void playMusic(const std::string& path)
+    void playMusic(const std::string &path)
     {
-        sf::Music music(path);
-        music.setLooping(true);
-        music.play();
+        if (!m_music.openFromFile(path))
+        {
+            std::cout << "Pas de musiques" << '\n';
+            return;
+        }
+        m_music.setLooping(true);
+        m_music.setVolume(40.f);
+        m_music.play();
     }
 
     void loadAllFromFolder(const std::string &folderPath)
@@ -75,6 +79,11 @@ public:
                 load(name, entry.path().string());
             }
         }
+    }
+
+    void stopMusic()
+    {
+        m_music.stop();
     }
 
 private:

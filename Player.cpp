@@ -186,8 +186,7 @@ void Player::Update(float dt)
 								? _playerBullet.speedBase * _stats.UltraBallBaseSpeedMultiplier
 								: _playerBullet.speedBase;
 		_hasUltraBall = false;
-
-		_shoot.ShootBullet(spawnPos, _facingDir, _playerBullet, bulletSpeed, _stats.BulletColor, true);
+		_shoot.ShootBullet(spawnPos, _facingDir, _playerBullet, bulletSpeed, true);
 	}
 }
 
