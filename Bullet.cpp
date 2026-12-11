@@ -142,6 +142,14 @@ void Bullet::HandleCollisions()
 				enemy->Die();
 			continue;
 		}
+		else if (Bullet* bullet = dynamic_cast<Bullet*>(other))
+		{
+			if (!bullet->IsBulletFromPlayer() && isUltra)
+			{
+				bullet->isAlive = false;
+			}
+			continue;
+		}
 		else if (isUltra || !ShouldBounceOn(other))
 		{
 			continue;
@@ -230,7 +238,7 @@ void Bullet::draw(sf::RenderWindow &window)
 
 UltraBullet::UltraBullet(sf::Vector2f pos, sf::Vector2f direction, const BulletStats &bulletStats, float speed, sf::Color color)
 	: Bullet(pos, direction, {}, speed, color, true),
-	  trail(200, shape, sf::Color::Yellow)
+	  trail(50, shape, sf::Color::Yellow)
 {
 	_thisBullet.bounceMax = 10;
 	_thisBullet.scale *= 0.9f;
@@ -238,7 +246,7 @@ UltraBullet::UltraBullet(sf::Vector2f pos, sf::Vector2f direction, const BulletS
 	trail.Init();
 
 	ScreenFlash::Init();
-	ScreenFlash::FlashStart(0.3f, sf::Color(221, 222, 127));
+	ScreenFlash::FlashStart(.3f, sf::Color(221, 222, 127));
 }
 
 void UltraBullet::update(float dt, sf::RenderWindow &window)
@@ -246,6 +254,7 @@ void UltraBullet::update(float dt, sf::RenderWindow &window)
 	Bullet::update(dt, window);
 	trail.Update(dt);
 	ScreenFlash::Update(dt);
+	FeedbackShakeValue::GetInstance().Update(dt);
 }
 
 void UltraBullet::draw(sf::RenderWindow &window)
