@@ -98,10 +98,10 @@ EnemyStats EnemyManager::SetEnemyStats(EnemyPreset preset)
         stats.bulletStats.bounceMax = 2;
         stats.FireRate = RandomNbBetween<float>(0.7f, 1.f);
         stats.ShotCooldown = RandomNbBetween<float>(2.8f, 3.7f);
-        stats.bulletStats.scale *= RandomNbBetween<float>(0.8f, 0.9f);
-        stats.ShieldGap *= 2;
-        stats.ShieldThickness *= RandomNbBetween<float>(3.f, 4.f);
-        stats.ShieldLengthFactor *= RandomNbBetween<float>(3.f, 4.f);
+        stats.bulletStats.scale *= RandomNbBetween<float>(0.75f, 0.87f);
+        stats.ShieldGap *= 2.75f;
+        stats.ShieldThickness *= RandomNbBetween<float>(2.4f, 3.4f);
+        stats.ShieldLengthFactor *= RandomNbBetween<float>(1.7f, 2.1f);
         stats.BouncyShields = true;
         break;
 
