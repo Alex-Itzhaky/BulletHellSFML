@@ -226,7 +226,6 @@ void UltraBullet::update(float dt)
 	Bullet::update(dt);
 	trail.Update(dt);
 	ScreenFlash::Update(dt);
-	FeedbackShakeValue::GetInstance().Update(dt);
 }
 
 void UltraBullet::draw(sf::RenderWindow &window)
