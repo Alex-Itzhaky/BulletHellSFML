@@ -50,9 +50,14 @@ public:
 
     void playMusic(const std::string& path)
     {
-        sf::Music music(path);
-        music.setLooping(true);
-        music.play();
+        if (!m_music.openFromFile(path))
+        {
+            std::cout << "Pas de musiques" << '\n';
+            return;
+        }
+        m_music.setLooping(true);
+        m_music.setVolume(40.f);
+        m_music.play();
     }
 
     void loadAllFromFolder(const std::string &folderPath)
@@ -65,6 +70,11 @@ public:
                 load(name, entry.path().string());
             }
         }
+    }
+
+    void stopMusic()
+    {
+        m_music.stop();
     }
 
 private:

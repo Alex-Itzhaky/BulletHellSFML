@@ -41,7 +41,7 @@ int main()
     //     .CreateEnemy(EnemyPreset::Boss3, {250.f, 250.f});
 
     GameLoop::GetInstance().Intro(window);
-
+    AudioManager::get().playMusic("Music/theme.wav");
     while (window.isOpen())
     {
         float deltaTime = clock.restart().asSeconds() * TimeManager::GetInstance().timeScale;
@@ -66,6 +66,7 @@ int main()
 
         HandleGame(enemyBullets, playerBullets, player, deltaTime, window);
         GameDraw(enemyBullets, playerBullets, player, window);
+
     }
 }
 

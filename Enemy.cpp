@@ -46,7 +46,7 @@ void Enemy::Update(float dt)
 	if (_shoot.Update(dt))
 	{
 		sf::Vector2f buletSpawnPos = _position + _facingDir * _shape.getRadius();
-		_shoot.ShootBullet(buletSpawnPos, _facingDir, _enemyBulletStats, _enemyBulletStats.speedBase, sf::Color::Red, false);
+		_shoot.ShootBullet(buletSpawnPos, _facingDir, _enemyBulletStats, _enemyBulletStats.speedBase, false);
 	}
 
 	switch (_state)

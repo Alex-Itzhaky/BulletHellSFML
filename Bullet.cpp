@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <cmath>
 #include "FeedbackShakeValue.h"
+#include "ScreenFlash.h"
 
 namespace
 {
@@ -201,25 +202,29 @@ void Bullet::draw(sf::RenderWindow &window)
 
 UltraBullet::UltraBullet(sf::Vector2f pos, sf::Vector2f direction, const BulletStats &bulletStats, float speed, sf::Color color)
 	: Bullet(pos, direction, {}, speed, color, true),
-	  trail(50, shape, sf::Color::Yellow)
+	  trail(200, shape, sf::Color::Yellow)
 {
 	_thisBullet.bounceMax = 10;
 	_thisBullet.scale *= 0.9f;
-	_thisBullet.speedBase *= 1.5f;
-	_thisBullet.speedMultiplier = 0.5f;
+	_thisBullet.speedMultiplier = .5f;
 	trail.Init();
+
+	ScreenFlash::Init();
+	ScreenFlash::FlashStart(0.3f, sf::Color(221, 222, 127));
 }
 
 void UltraBullet::update(float dt)
 {
 	Bullet::update(dt);
 	trail.Update(dt);
+	ScreenFlash::Update(dt);
 }
 
 void UltraBullet::draw(sf::RenderWindow &window)
 {
 	Bullet::draw(window);
 	trail.Draw(window);
+	ScreenFlash::Draw(window);
 }
 
 void UltraBullet::KillBullet()

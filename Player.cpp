@@ -183,11 +183,10 @@ void Player::Update(float dt)
 
 		_shoot.SetBulletType(_hasUltraBall ? BulletType::Ultraball : BulletType::Regular);
 		float bulletSpeed = _hasUltraBall
-								? _playerBullet.speedBase * _stats.UltraBallSpeedMultiplier
+			? _playerBullet.speedBase * _stats.UltraBallBaseSpeedMultiplier
 								: _playerBullet.speedBase;
 		_hasUltraBall = false;
-
-		_shoot.ShootBullet(spawnPos, _facingDir, _playerBullet, bulletSpeed, _stats.BulletColor, true);
+		_shoot.ShootBullet(spawnPos, _facingDir, _playerBullet, bulletSpeed, true);
 	}
 }
 
