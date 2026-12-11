@@ -51,6 +51,11 @@ int Bullet::GetBounceCount()
 	return _thisBullet.bounceCount;
 };
 
+bool Bullet::GetIsUltraBullet()
+{
+	return _thisBullet.speedBase > 300;
+};
+
 void Bullet::Bounce(sf::Vector2f normal)
 {
 	if (_thisBullet.bounceCount >= _thisBullet.bounceMax)
@@ -58,6 +63,9 @@ void Bullet::Bounce(sf::Vector2f normal)
 		isAlive = false;
 		return;
 	}
+
+	if (isFromPlayer && _thisBullet.speedBase > 300)
+		AudioManager::get().play("ultraBulletBounce");
 
 	_facingDir = Reflect(_facingDir, normal);
 	_thisBullet.bounceCount++;
