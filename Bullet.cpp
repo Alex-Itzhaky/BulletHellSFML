@@ -50,6 +50,11 @@ int Bullet::GetBounceCount()
 	return _thisBullet.bounceCount;
 };
 
+bool Bullet::GetIsUltraBullet()
+{
+	return _thisBullet.speedBase > 300;
+};
+
 void Bullet::Bounce(sf::Vector2f normal)
 {
 	if (_thisBullet.bounceCount >= _thisBullet.bounceMax)
@@ -57,6 +62,9 @@ void Bullet::Bounce(sf::Vector2f normal)
 		isAlive = false;
 		return;
 	}
+
+	if (isFromPlayer && _thisBullet.speedBase > 300)
+		AudioManager::get().play("ultraBulletBounce");
 
 	_facingDir = Reflect(_facingDir, normal);
 	_thisBullet.bounceCount++;
@@ -205,7 +213,6 @@ UltraBullet::UltraBullet(sf::Vector2f pos, sf::Vector2f direction, const BulletS
 {
 	_thisBullet.bounceMax = 10;
 	_thisBullet.scale *= 0.9f;
-	_thisBullet.speedBase *= 1.5f;
 	_thisBullet.speedMultiplier = 0.5f;
 	trail.Init();
 }

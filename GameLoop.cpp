@@ -10,11 +10,11 @@ GameLoop::GameLoop()
 
 	if (!font.openFromFile("external/fonts/Pixelletters.ttf"))
 	{
-	std::cerr << "Wher font" << std::endl;
+		std::cerr << "Wher font" << std::endl;
 	}
 }
 
-void GameLoop::Intro(sf::RenderWindow& window)
+void GameLoop::Intro(sf::RenderWindow &window)
 {
 	waveCount = 0;
 	gameState = GameState::Start;
@@ -31,13 +31,17 @@ void GameLoop::Intro(sf::RenderWindow& window)
 	deathText.setPosition(window.getView().getCenter() - sf::Vector2f(200, 100));
 	deathText.setFillColor(sf::Color(255, 255, 255));
 
+	restartText.setCharacterSize(50);
+	restartText.setPosition(window.getView().getCenter() - sf::Vector2f(120, 20));
+	restartText.setFillColor(sf::Color(255, 255, 255));
 	WaveManager::GetInstance().SpawnTutorialWave();
 }
 
 void GameLoop::WaveTransition()
 {
-	if (gameState == GameState::Start) gameState = GameState::Ongoing;
-	
+	if (gameState == GameState::Start)
+		gameState = GameState::Ongoing;
+
 	waveCount += 1;
 	waveCounter.setString(std::to_string(waveCount));
 	WaveManager::GetInstance().CreateWave();
@@ -48,30 +52,29 @@ void GameLoop::GameOver()
 {
 	gameState = End;
 	deathText.setString("Game Over, you reached wave " + std::to_string(waveCount));
+	restartText.setString("Press R to restart");
 	TimeManager::GetInstance().AdjustTimeScale(0.35f);
 }
 
-void GameLoop::DrawText(sf::RenderWindow& window)
+void GameLoop::DrawText(sf::RenderWindow &window)
 {
 	switch (gameState)
 	{
 	case GameState::Start:
 		window.draw(introText);
-	break;
+		break;
 	case GameState::Ongoing:
 		window.draw(waveCounter);
-	break;
+		break;
 	case GameState::End:
 		window.draw(deathText);
-	break;
-
+		window.draw(restartText);
+		break;
 	}
 }
 
-GameLoop& GameLoop::GetInstance()
+GameLoop &GameLoop::GetInstance()
 {
 	static GameLoop instance;
 	return instance;
 }
-
-

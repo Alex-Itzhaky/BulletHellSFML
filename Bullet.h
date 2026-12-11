@@ -3,6 +3,7 @@
 #include <iostream>
 #include "Collision.h"
 #include "TrailRenderer.h"
+#include "AudioManager.hpp"
 
 struct BulletStats
 {
@@ -29,6 +30,7 @@ public:
 	virtual void KillBullet();
 	Collider *GetCollider() override;
 	int GetBounceCount();
+	bool GetIsUltraBullet();
 	void HandleCollisions();
 	// sf::Vector2f getPosition() const { return shape.getPosition(); }
 

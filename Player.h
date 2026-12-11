@@ -11,7 +11,7 @@ struct PlayerStats
 	float ScreenHeight = 720.f;
 
 	float FireInterval = 1.f;
-	float UltraBallSpeedMultiplier = 4.f;
+	float UltraBallBaseSpeedMultiplier = 4.f;
 	sf::Color BulletColor = sf::Color::Blue;
 };
 

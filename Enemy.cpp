@@ -89,6 +89,12 @@ void Enemy::Die()
 
 		hit = true;
 
+		// SFX
+		if (b->GetIsUltraBullet())
+			AudioManager::get().play("enemyDieByUltra");
+		else
+			AudioManager::get().play("enemyDie");
+
 		if (dynamic_cast<UltraBullet *>(b))
 			continue;
 
@@ -102,7 +108,7 @@ void Enemy::Die()
 		return;
 
 	_isAlive = false;
-	AudioManager::get().play("enemyDie");
+
 	for (Shield &shield : _shields)
 		shield.Break();
 

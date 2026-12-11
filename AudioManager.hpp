@@ -1,10 +1,12 @@
 #pragma once
 #include <SFML/Audio.hpp>
 #include <array>
+#include <filesystem>
 #include <iostream>
+#include <list>
 #include <random>
-#include <unordered_map>
 #include <string>
+#include <unordered_map>
 
 class AudioManager
 {
@@ -43,9 +45,17 @@ public:
         static std::mt19937 rng{std::random_device{}()};
         std::uniform_int_distribution<std::size_t> dist(0, pitches.size() - 1);
 
-        m_sound.setBuffer(it->second);
-        m_sound.setPitch(pitches[dist(rng)]);
-        m_sound.play();
+        m_activeSounds.remove_if([](const sf::Sound &s) {
+            return s.getStatus() == sf::Sound::Status::Stopped;
+        });
+
+        constexpr std::size_t maxConcurrentSounds = 64;
+        if (m_activeSounds.size() >= maxConcurrentSounds)
+            m_activeSounds.pop_front();
+
+        sf::Sound &sound = m_activeSounds.emplace_back(it->second);
+        sound.setPitch(pitches[dist(rng)]);
+        sound.play();
     }
 
     void loadAllFromFolder(const std::string &folderPath)
@@ -61,9 +71,8 @@ public:
     }
 
 private:
-    AudioManager() : m_sound(m_defaultBuffer) {}
+    AudioManager() = default;
 
     std::unordered_map<std::string, sf::SoundBuffer> m_buffers;
-    sf::SoundBuffer m_defaultBuffer;
-    sf::Sound m_sound;
+    std::list<sf::Sound> m_activeSounds;
 };
