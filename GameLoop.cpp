@@ -16,6 +16,8 @@ GameLoop::GameLoop()
 
 void GameLoop::Intro(sf::RenderWindow& window)
 {
+	waveCount = 0;
+	gameState = GameState::Start;
 
 	introText.setCharacterSize(50);
 	introText.setPosition(window.getView().getCenter() - sf::Vector2f(200, 100));

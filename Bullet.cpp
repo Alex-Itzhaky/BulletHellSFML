@@ -149,6 +149,11 @@ void Bullet::update(float dt)
 	if (!isAlive)
 		return;
 
+	if (isAlive)
+		HandleCollisions();
+
+	_position += speedCurrent * _facingDir * dt;
+
 	float r = shape.getRadius();
 	float totalDist = speedCurrent * dt;
 	float stepSize = std::max(1.f, r * 0.5f);

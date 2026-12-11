@@ -14,5 +14,6 @@ public:
 	void DestroyDeadBullets();
 	void Update(float dt);
 	void Draw(sf::RenderWindow& window);
+	void Reset();
 };
 

@@ -47,6 +47,17 @@ void BulletManager::Draw(sf::RenderWindow& window)
 	}
 }
 
+void BulletManager::Reset()
+{
+	std::list<Bullet*>::iterator it = _bulletRegistry.begin();
+	while (it != _bulletRegistry.end())
+	{
+		delete* it;
+		CollisionManager::GetInstance().Unregister(*it);
+		it = _bulletRegistry.erase(it);
+	}
+}
+
 
 
 

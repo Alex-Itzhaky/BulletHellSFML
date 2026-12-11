@@ -33,6 +33,7 @@ public:
     void SetTarget(Player &target);
     void SetBulletManager(BulletManager &bullets);
     bool CheckEnemyLeft();
+    void Reset();
 
 protected:
     EnemyManager() = default;

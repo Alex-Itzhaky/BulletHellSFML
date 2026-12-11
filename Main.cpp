@@ -26,6 +26,7 @@ int main()
     sf::RenderWindow window(sf::VideoMode({1280, 720}), "Game");
     window.setFramerateLimit(60);
     sf::Clock clock;
+    srand(time(nullptr));
 
     BulletManager enemyBullets;
     BulletManager playerBullets;
@@ -49,6 +50,18 @@ int main()
         {
             if (event->is<sf::Event::Closed>())
                 window.close();
+            if (event->is<sf::Event::KeyPressed>() && sf::Keyboard::isKeyPressed(sf::Keyboard::Scancode::R))
+            {
+                player.ResetPlayer();
+                WaveManager::GetInstance().ResetWaveManager();
+                //GameLoop::GetInstance().gameState = GameState::Start;
+                TimeManager::GetInstance().AdjustTimeScale(1.f);
+                EnemyManager::GetInstance().Reset();
+                enemyBullets.Reset();
+                playerBullets.Reset();
+                GameLoop::GetInstance().Intro(window);
+                
+            }
         }
 
         HandleGame(enemyBullets, playerBullets, player, deltaTime, window);
