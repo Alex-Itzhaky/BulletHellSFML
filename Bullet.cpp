@@ -142,7 +142,7 @@ void Bullet::HandleCollisions()
 				enemy->Die();
 			continue;
 		}
-		else if (Bullet* bullet = dynamic_cast<Bullet*>(other))
+		else if (Bullet *bullet = dynamic_cast<Bullet *>(other))
 		{
 			if (!bullet->IsBulletFromPlayer() && isUltra)
 			{
@@ -241,7 +241,7 @@ UltraBullet::UltraBullet(sf::Vector2f pos, sf::Vector2f direction, const BulletS
 	  trail(50, shape, sf::Color::Yellow)
 {
 	_thisBullet.bounceMax = 10;
-	_thisBullet.scale *= 0.9f;
+	_thisBullet.scale *= 1.5f;
 	_thisBullet.speedMultiplier = .5f;
 	trail.Init();
 

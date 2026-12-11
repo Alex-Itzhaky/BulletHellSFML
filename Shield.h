@@ -10,7 +10,7 @@ class Shield : public ICollidable
 {
 public:
 	Shield(ShieldSide side, sf::Vector2f ownerCenter, float ownerRadius,
-		float length, float thickness, float gap, bool isBouncy = false);
+		float length, float thickness, float gap, bool isBouncy = true);
 	~Shield();
 
 	Collider* GetCollider() override;
@@ -26,5 +26,5 @@ private:
 	sf::RectangleShape _shape;
 	RectangleCollider _collider;
 	bool _isBroken = false;
-	bool _isBouncy = false;
+	bool _isBouncy = true;
 };
