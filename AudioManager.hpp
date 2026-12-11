@@ -58,6 +58,13 @@ public:
         sound.play();
     }
 
+    void playMusic(const std::string& path)
+    {
+        sf::Music music(path);
+        music.setLooping(true);
+        music.play();
+    }
+
     void loadAllFromFolder(const std::string &folderPath)
     {
         for (const auto &entry : std::filesystem::directory_iterator(folderPath))

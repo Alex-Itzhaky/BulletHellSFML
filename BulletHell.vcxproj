@@ -164,6 +164,7 @@
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="Rotator.cpp" />
     <ClCompile Include="ScreenFader.cpp" />
+    <ClCompile Include="ScreenFlash.cpp" />
     <ClCompile Include="Shield.cpp" />
     <ClCompile Include="Shoot.cpp" />
     <ClCompile Include="TimeManager.cpp" />
@@ -184,6 +185,7 @@
     <ClInclude Include="Player.h" />
     <ClInclude Include="Rotator.h" />
     <ClInclude Include="ScreenFader.h" />
+    <ClInclude Include="ScreenFlash.h" />
     <ClInclude Include="Shield.h" />
     <ClInclude Include="Shoot.h" />
     <ClInclude Include="TimeManager.h" />
