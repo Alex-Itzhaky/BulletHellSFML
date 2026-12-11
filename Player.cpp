@@ -68,6 +68,8 @@ void Player::Kill()
 void Player::ResetPlayer()
 {
 	_isAlive = true;
+	_hasUltraBall = false;
+	shape.setFillColor(sf::Color::Blue);
 	CollisionManager::GetInstance().Register(this);
 }
 

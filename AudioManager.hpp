@@ -48,6 +48,13 @@ public:
         m_sound.play();
     }
 
+    void playMusic(const std::string& path)
+    {
+        sf::Music music(path);
+        music.setLooping(true);
+        music.play();
+    }
+
     void loadAllFromFolder(const std::string &folderPath)
     {
         for (const auto &entry : std::filesystem::directory_iterator(folderPath))
@@ -66,4 +73,5 @@ private:
     std::unordered_map<std::string, sf::SoundBuffer> m_buffers;
     sf::SoundBuffer m_defaultBuffer;
     sf::Sound m_sound;
+    sf::Music m_music;
 };
