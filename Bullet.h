@@ -53,7 +53,6 @@ public:
 	void update(float dt) override;
 	void draw(sf::RenderWindow &window) override;
 	void KillBullet() override;
-
 private:
 	TrailRenderer trail;
 };
