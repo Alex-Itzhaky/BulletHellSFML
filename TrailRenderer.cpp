@@ -8,10 +8,9 @@ TrailRenderer::TrailRenderer(int pointCount, sf::CircleShape& baseObject) : _poi
 void TrailRenderer::Init()
 {
 	sf::Color color = _baseObject.getFillColor();
-	int factor = (_pointCount / 255) * 255;
 	for (int i = 0; i < _pointCount; i++)
 	{
-		color.a -= static_cast<std::uint8_t>(factor);
+		
 		//std::cout << static_cast<int>(color.a) << '\n';
 		sf::CircleShape shape(_baseObject.getRadius());
 		shape.setFillColor(color);
@@ -41,12 +40,26 @@ void TrailRenderer::Update(float dt)
 		
 		std::list<sf::CircleShape>::iterator shapeIt = _shapes.begin();
 		auto posIt = _trailPositions.begin();
-		
-		while (posIt != _trailPositions.end())
+		int counter = 0;
+		while (shapeIt != _shapes.end())
 		{
-			shapeIt->setPosition(*posIt);
+			if (posIt != _trailPositions.end())
+			{
+				int factor = (1.f - (counter / (float)(_pointCount - 1))) * 255;
+				sf::Color color = shapeIt->getFillColor();
+				color.a = static_cast<std::uint8_t>(factor);
+				shapeIt->setPosition(*posIt);	
+				shapeIt->setFillColor(color);
+				posIt++;
+			}
+			else 
+			{
+				sf::Color color = shapeIt->getFillColor();
+				color.a = 0;
+				shapeIt->setFillColor(color);
+			}
 			shapeIt++;
-			posIt++;
+			counter++;
 		}
 	}
 }

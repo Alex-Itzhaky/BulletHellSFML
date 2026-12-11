@@ -128,6 +128,9 @@ void Bullet::update(float dt)
 	if (!isAlive)
 		return;
 
+	if (isAlive)
+		HandleCollisions();
+
 	_position += speedCurrent * _facingDir * dt;
 
 	float r = shape.getRadius();
@@ -157,8 +160,7 @@ void Bullet::update(float dt)
 
 	SetPosition(_position);
 
-	if (isAlive)
-		HandleCollisions();
+	
 }
 
 void Bullet::draw(sf::RenderWindow& window)

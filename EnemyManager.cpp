@@ -227,6 +227,15 @@ bool EnemyManager::CheckEnemyLeft()
     return enemyList.empty();
 }
 
+void EnemyManager::Reset()
+{
+    for (Enemy* each : enemyList)
+    {
+        delete each;
+    }
+    enemyList.clear();
+}
+
 EnemyManager &EnemyManager::GetInstance()
 {
     static EnemyManager instance;

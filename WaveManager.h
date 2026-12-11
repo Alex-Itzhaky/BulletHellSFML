@@ -32,7 +32,7 @@ private:
 	int _bossWaveCount = 5;
 	bool _isBossWave = false;
 
-	float _margin = 50.f;
+	float _margin = 200.f;
 	sf::Vector2f _spawnArea = {1280.f - _margin, 720.f - _margin};
 	sf::Vector2f _spawnOrigin = { (1280.f - _margin) / 2.f, (720.f - _margin) / 2.f };
 	
