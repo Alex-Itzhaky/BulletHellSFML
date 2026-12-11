@@ -16,6 +16,9 @@ public:
 	void WaveTransition();
 	void GameOver();
 	void DrawText(sf::RenderWindow &window);
+	void DrawIntroText(sf::RenderWindow& window);
+	void DrawGameText(sf::RenderWindow& window);
+	void DrawDeathText(sf::RenderWindow& window);
 
 	sf::Font font;
 

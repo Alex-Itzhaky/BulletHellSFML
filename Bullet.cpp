@@ -241,7 +241,7 @@ UltraBullet::UltraBullet(sf::Vector2f pos, sf::Vector2f direction, const BulletS
 	  trail(50, shape, sf::Color::Yellow)
 {
 	_thisBullet.bounceMax = 10;
-	_thisBullet.scale *= 0.9f;
+	_thisBullet.scale *= 1.25f;
 	_thisBullet.speedMultiplier = .5f;
 	trail.Init();
 
@@ -258,9 +258,9 @@ void UltraBullet::update(float dt, sf::RenderWindow &window)
 
 void UltraBullet::draw(sf::RenderWindow &window)
 {
+	ScreenFlash::Draw(window);
 	Bullet::draw(window);
 	trail.Draw(window);
-	ScreenFlash::Draw(window);
 }
 
 void UltraBullet::KillBullet()

@@ -9,6 +9,7 @@
 #include "WaveManager.h"
 #include "GameLoop.h"
 #include "TimeManager.h"
+#include "ScreenFlash.h"
 
 #include <SFML/Audio.hpp>
 #include <filesystem>
@@ -23,7 +24,7 @@ int main()
 {
     AudioManager::get().loadAllFromFolder("SFX");
     std::srand(static_cast<unsigned int>(std::time(nullptr))); // Random
-    sf::RenderWindow window(sf::VideoMode({1280, 720}), "Game");
+    sf::RenderWindow window(sf::VideoMode({1280, 720}), "UltraBall");
     window.setFramerateLimit(60);
     sf::Clock clock;
     srand(time(nullptr));
@@ -86,14 +87,16 @@ void HandleGame(BulletManager &bulletsEnemy, BulletManager &bulletsPlayer, Playe
 
 void GameDraw(BulletManager &bulletsEnemy, BulletManager &bulletsPlayer, Player &player, sf::RenderWindow &window)
 {
-    window.clear();
+    window.clear(sf::Color::Black);
     {
-        GameLoop::GetInstance().DrawText(window);
+        GameLoop::GetInstance().DrawGameText(window);
         player.drawPlayer(player.shape, window);
         // player.drawDebugCollider(window);
         EnemyManager::GetInstance().draw(window);
         bulletsEnemy.Draw(window);
         bulletsPlayer.Draw(window);
+        GameLoop::GetInstance().DrawIntroText(window);
+        GameLoop::GetInstance().DrawDeathText(window);
     }
     window.display();
 }

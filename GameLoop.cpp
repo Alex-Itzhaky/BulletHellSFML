@@ -75,6 +75,29 @@ void GameLoop::DrawText(sf::RenderWindow &window)
 	}
 }
 
+void GameLoop::DrawIntroText(sf::RenderWindow& window)
+{
+	if (gameState == GameState::Start)
+		window.draw(introText);
+}
+
+void GameLoop::DrawGameText(sf::RenderWindow& window)
+{
+	if (gameState == GameState::Ongoing)
+		window.draw(waveCounter);
+}
+
+void GameLoop::DrawDeathText(sf::RenderWindow& window)
+{
+	if (gameState == GameState::End)
+	{
+		window.draw(deathText);
+		window.draw(restartText);
+	}
+}
+
+
+
 GameLoop &GameLoop::GetInstance()
 {
 	static GameLoop instance;
