@@ -88,6 +88,7 @@ public:
 
 private:
     AudioManager() = default;
+    sf::Music m_music;
 
     std::unordered_map<std::string, sf::SoundBuffer> m_buffers;
     std::list<sf::Sound> m_activeSounds;
