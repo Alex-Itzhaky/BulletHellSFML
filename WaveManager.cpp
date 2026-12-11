@@ -115,6 +115,7 @@ int WaveManager::GetRandomEnemyCount()
 	{
 		result++;
 	}
+	result = std::min(result, 7);
 	return result;
 }
 
