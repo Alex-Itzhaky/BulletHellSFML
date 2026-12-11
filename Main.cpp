@@ -54,19 +54,17 @@ int main()
             {
                 player.ResetPlayer();
                 WaveManager::GetInstance().ResetWaveManager();
-                //GameLoop::GetInstance().gameState = GameState::Start;
+                // GameLoop::GetInstance().gameState = GameState::Start;
                 TimeManager::GetInstance().AdjustTimeScale(1.f);
                 EnemyManager::GetInstance().Reset();
                 enemyBullets.Reset();
                 playerBullets.Reset();
                 GameLoop::GetInstance().Intro(window);
-                
             }
         }
 
         HandleGame(enemyBullets, playerBullets, player, deltaTime, window);
         GameDraw(enemyBullets, playerBullets, player, window);
-
     }
 }
 
@@ -79,8 +77,8 @@ void HandleGame(BulletManager &bulletsEnemy, BulletManager &bulletsPlayer, Playe
 
     EnemyManager::GetInstance().update(deltaTime);
 
-    bulletsEnemy.Update(deltaTime);
-    bulletsPlayer.Update(deltaTime);
+    bulletsEnemy.Update(deltaTime, window);
+    bulletsPlayer.Update(deltaTime, window);
 
     bulletsEnemy.DestroyDeadBullets();
     bulletsPlayer.DestroyDeadBullets();

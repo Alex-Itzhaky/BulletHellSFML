@@ -20,10 +20,11 @@ class Bullet : public ICollidable
 public:
 	virtual ~Bullet();
 	Bullet(sf::Vector2f pos, sf::Vector2f direction, const BulletStats &bulletStats, float speed, sf::Color color, bool isPlayer = false);
-	virtual void update(float dt);
+	virtual void update(float dt, sf::RenderWindow &window);
 	virtual void draw(sf::RenderWindow &window);
 	// void SetOwner(Entity *NewOwner);
 	void Bounce(sf::Vector2f normal);
+	void MoveWindow(sf::RenderWindow &window, sf::Vector2i newPos);
 	bool IsBulletFromPlayer();
 	void SetPosition(sf::Vector2f pos);
 	bool IsAlive() const;
@@ -52,7 +53,7 @@ class UltraBullet : public Bullet
 public:
 	UltraBullet(sf::Vector2f pos, sf::Vector2f direction, const BulletStats &bulletStats, float speed, sf::Color color);
 
-	void update(float dt) override;
+	void update(float dt, sf::RenderWindow &window) override;
 	void draw(sf::RenderWindow &window) override;
 	void KillBullet() override;
 private:
