@@ -28,7 +28,9 @@ public:
 	sf::Vector2f position;
 	sf::Vector2f velocity;
 
-	float speed = 280.f;
+	float speedCurrent = 300.f;
+	const float speedBase = 300.f;
+	const float speedSuper = speedBase * 1.5;
 	float acceleration = 3600.f;
 	float scale = 30.f;
 	CircleCollider _collider;

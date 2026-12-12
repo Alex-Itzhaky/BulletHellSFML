@@ -98,7 +98,7 @@ void Player::movePlayer(float deltaTime)
 		direction = direction.normalized();
 
 		velocity += direction * acceleration * deltaTime;
-		velocity = std::min(speed, velocity.length()) * velocity.normalized();
+		velocity = std::min(speedCurrent, velocity.length()) * velocity.normalized();
 	}
 	else if (velocity.length() > 0)
 	{
@@ -174,10 +174,12 @@ void Player::Update(float dt)
 	if (_hasUltraBall)
 	{
 		shape.setFillColor(sf::Color::Yellow);
+		speedCurrent = speedSuper;
 	}
 	else
 	{
 		shape.setFillColor(_stats.BulletColor);
+		speedCurrent = speedBase;
 	}
 
 	if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && _shoot.IsReady())
