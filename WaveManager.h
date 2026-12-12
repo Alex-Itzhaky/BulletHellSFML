@@ -9,20 +9,20 @@ struct EnemySpawnData
 {
 	static const int SingleShooterWave = 1;
 	static const int Burster = 2;
-	static const int SniperShield = 4;
-	static const int MachineGun = 6;
+	static const int SniperShield = 6;
+	static const int MachineGun = 8;
 };
 
 class WaveManager
 {
 public:
-	void InitTarget(Player* target);
+	void InitTarget(Player *target);
 	void CreateWave();
 	void SpawnWave();
 	void SpawnTutorialWave();
 	void ResetWaveManager();
 	static WaveManager &GetInstance();
-	void DrawDebug(sf::RenderWindow& window);
+	void DrawDebug(sf::RenderWindow &window);
 
 private:
 	std::vector<EnemyPreset> _toSpawn;
@@ -31,7 +31,7 @@ private:
 	int _baseEnemyCount = 1;
 	int _bossWaveCount = 5;
 	bool _isBossWave = false;
-	Player* _target;
+	Player *_target;
 	float marginToPlayer = 120.f;
 
 	float _margin = 500.f;

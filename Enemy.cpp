@@ -170,6 +170,11 @@ void Enemy::FaceTowards(sf::Vector2f target, float dt)
 Collider *Enemy::GetCollider() { return &_collider; }
 BulletStats Enemy::GetBulletStats() { return _enemyBulletStats; };
 
+void Enemy::SetShape(int shape)
+{
+	_shape.setPointCount(shape);
+};
+
 void Enemy::DrawDebugCollider(sf::RenderWindow &window)
 {
 	sf::Vector2f size{_collider.GetWidth(), _collider.GetHeight()};

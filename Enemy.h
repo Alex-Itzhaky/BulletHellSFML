@@ -16,15 +16,15 @@ enum class EnemyState
 
 struct EnemyStats
 {
-	float TurnSpeed = 90.f;	  
-	float FireRate = 0.15f;	  
-	float ShotCooldown = 0.f; 
-	int BulletsPerBurst = 3;  
+	float TurnSpeed = 90.f;
+	float FireRate = 0.15f;
+	float ShotCooldown = 0.f;
+	int BulletsPerBurst = 3;
 
-	float ShieldLengthFactor = 3.f; 
-	float ShieldThickness = 8.f;	
-	float ShieldGap = 10.f;			
-	bool BouncyShields = true;		
+	float ShieldLengthFactor = 3.f;
+	float ShieldThickness = 8.f;
+	float ShieldGap = 10.f;
+	bool BouncyShields = true;
 
 	BulletStats bulletStats;
 };
@@ -45,6 +45,8 @@ public:
 	std::vector<Shield> &GetShields();
 	Collider *GetCollider() override;
 	BulletStats GetBulletStats();
+
+	void SetShape(int shape);
 
 	void FaceTowards(sf::Vector2f target, float dt);
 
